@@ -1,0 +1,1168 @@
+{
+ "split": "dev",
+ "namespace": "clausegraph-dev-v2",
+ "documents": 145,
+ "seconds": 430.1,
+ "per_document": [
+  {
+   "source_id": "contractnli/5-NSK-Confidentiality-Agreement-for-Suppliers.txt",
+   "chars": 12238,
+   "seconds": 0.373,
+   "entities": 21,
+   "relations": 20,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/ADVANIDE-NON-DISCLOSURE-AGREEMENT.txt",
+   "chars": 6182,
+   "seconds": 0.102,
+   "entities": 8,
+   "relations": 7,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Aspiegel_NDA_template.txt",
+   "chars": 12909,
+   "seconds": 0.177,
+   "entities": 17,
+   "relations": 16,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/BCG-Mutual-NDA.txt",
+   "chars": 8625,
+   "seconds": 0.103,
+   "entities": 8,
+   "relations": 7,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/BT_NDA.txt",
+   "chars": 10548,
+   "seconds": 0.083,
+   "entities": 7,
+   "relations": 6,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Data Use Agreement New York City.txt",
+   "chars": 23380,
+   "seconds": 0.103,
+   "entities": 8,
+   "relations": 7,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/DoiT-ICN-NonDisclosure-Agreement.txt",
+   "chars": 3519,
+   "seconds": 0.106,
+   "entities": 4,
+   "relations": 3,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/EFCAConfidentialityAgreement.txt",
+   "chars": 6384,
+   "seconds": 0.115,
+   "entities": 13,
+   "relations": 12,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Eskom%20Template%20Confidentiality%20and%20Non-disclosure%20Agreement%20Rev%204%20Effective%20August%202017_11.txt",
+   "chars": 19009,
+   "seconds": 0.19,
+   "entities": 28,
+   "relations": 27,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Geheimhaltungsvereinbarung_Abschlussarbeiten_HFU_englisch.txt",
+   "chars": 5254,
+   "seconds": 0.068,
+   "entities": 6,
+   "relations": 5,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/GreenStorm%20NDCSC.txt",
+   "chars": 10967,
+   "seconds": 0.15,
+   "entities": 22,
+   "relations": 21,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/INFOMAGNET%20NDA.txt",
+   "chars": 8285,
+   "seconds": 0.115,
+   "entities": 13,
+   "relations": 12,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Inaturals_NDA.txt",
+   "chars": 5205,
+   "seconds": 0.066,
+   "entities": 5,
+   "relations": 4,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/LiiON%20NDA%202-27-2015%20v1.0.txt",
+   "chars": 12222,
+   "seconds": 0.135,
+   "entities": 14,
+   "relations": 13,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Model%20NDA%20(recommended%20by%20SWA).txt",
+   "chars": 11231,
+   "seconds": 0.1,
+   "entities": 4,
+   "relations": 3,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/MutualNDA_The_Knights_of_Unity.txt",
+   "chars": 12635,
+   "seconds": 0.106,
+   "entities": 7,
+   "relations": 6,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/NDA-Fintricity-Blank.txt",
+   "chars": 11721,
+   "seconds": 0.109,
+   "entities": 11,
+   "relations": 10,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/NDA-ONSemi_IndustryAnalystConf-2011.txt",
+   "chars": 9361,
+   "seconds": 0.094,
+   "entities": 7,
+   "relations": 6,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/NDA-ROI-Corporation.txt",
+   "chars": 4810,
+   "seconds": 0.091,
+   "entities": 7,
+   "relations": 6,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/NDA-SqillerBetaTesters.txt",
+   "chars": 7929,
+   "seconds": 0.175,
+   "entities": 19,
+   "relations": 18,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/NDA_Street_Stream_Franchise.txt",
+   "chars": 20823,
+   "seconds": 0.241,
+   "entities": 28,
+   "relations": 27,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/New_York_City_Bar_Association_Model_Form_of_Non-Disclosure_Agreement_2015.txt",
+   "chars": 33405,
+   "seconds": 0.197,
+   "entities": 15,
+   "relations": 15,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Non-Disclosure-NDA-UW-Oshkosh_FINALV2.txt",
+   "chars": 8041,
+   "seconds": 0.086,
+   "entities": 7,
+   "relations": 6,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/QEP-Williston-Form-of-Confidentiality-Agreement-BMO.txt",
+   "chars": 22117,
+   "seconds": 0.117,
+   "entities": 11,
+   "relations": 11,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/QuickBooks-NDA-template.txt",
+   "chars": 8105,
+   "seconds": 0.053,
+   "entities": 2,
+   "relations": 1,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/RROI_Confidentiality_Agreement_Final.txt",
+   "chars": 23617,
+   "seconds": 0.117,
+   "entities": 10,
+   "relations": 9,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Sony%20Pictures%20Television%20NDA%20(Executed).txt",
+   "chars": 28304,
+   "seconds": 0.192,
+   "entities": 19,
+   "relations": 19,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/SupplementOne-NDA.txt",
+   "chars": 8959,
+   "seconds": 0.098,
+   "entities": 6,
+   "relations": 5,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/TabunKitchenInvestments-NDA.txt",
+   "chars": 9888,
+   "seconds": 0.09,
+   "entities": 8,
+   "relations": 7,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Tazza-CAFFE-Confidentiality-Agreement.txt",
+   "chars": 8468,
+   "seconds": 0.104,
+   "entities": 11,
+   "relations": 10,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/UALR-Standard-Non-disclosure-AgreementTemplate.txt",
+   "chars": 4957,
+   "seconds": 0.033,
+   "entities": 1,
+   "relations": 0,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/helpjuice_production%2Fuploads%2Fupload%2Fimage%2F2329%2Fdirect%2F1526996160411-FullStory+Mutual+Non-Disclosure+Agreement+2018.txt",
+   "chars": 10152,
+   "seconds": 0.148,
+   "entities": 12,
+   "relations": 11,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/lti-two-way-cda-template.txt",
+   "chars": 8937,
+   "seconds": 0.054,
+   "entities": 2,
+   "relations": 1,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/mcgill_mitacs_terms-january2013.txt",
+   "chars": 24294,
+   "seconds": 0.232,
+   "entities": 26,
+   "relations": 26,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/nda-employee-template.txt",
+   "chars": 11481,
+   "seconds": 0.127,
+   "entities": 12,
+   "relations": 11,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/nda_gtl_inria.txt",
+   "chars": 4558,
+   "seconds": 0.058,
+   "entities": 3,
+   "relations": 2,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/simply-fashion---standard-nda.txt",
+   "chars": 12605,
+   "seconds": 0.065,
+   "entities": 3,
+   "relations": 2,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/thoughtbot-mutual-nda.txt",
+   "chars": 6112,
+   "seconds": 0.128,
+   "entities": 15,
+   "relations": 14,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/wayne-fueling-systems-mutual-non-disclosure-agreement-final.txt",
+   "chars": 12887,
+   "seconds": 0.08,
+   "entities": 5,
+   "relations": 4,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement.txt",
+   "chars": 70444,
+   "seconds": 0.366,
+   "entities": 41,
+   "relations": 47,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/ALAMOGORDOFINANCIALCORP_12_16_1999-EX-1-AGENCY AGREEMENT.txt",
+   "chars": 143307,
+   "seconds": 0.529,
+   "entities": 54,
+   "relations": 92,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTING AGREEMENT.txt",
+   "chars": 19351,
+   "seconds": 0.208,
+   "entities": 31,
+   "relations": 30,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT.txt",
+   "chars": 40519,
+   "seconds": 0.305,
+   "entities": 35,
+   "relations": 35,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement.txt",
+   "chars": 167973,
+   "seconds": 5.012,
+   "entities": 140,
+   "relations": 151,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement.txt",
+   "chars": 35504,
+   "seconds": 0.214,
+   "entities": 32,
+   "relations": 31,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/Apollo Endosurgery - Manufacturing and Supply Agreement.txt",
+   "chars": 48253,
+   "seconds": 0.242,
+   "entities": 35,
+   "relations": 35,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/ArmstrongFlooringInc_20190107_8-K_EX-10.2_11471795_EX-10.2_Intellectual Property Agreement.txt",
+   "chars": 56858,
+   "seconds": 0.445,
+   "entities": 60,
+   "relations": 59,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT.txt",
+   "chars": 37876,
+   "seconds": 0.286,
+   "entities": 41,
+   "relations": 40,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/BEYONDCOMCORP_08_03_2000-EX-10.2-CO-HOSTING AGREEMENT.txt",
+   "chars": 58300,
+   "seconds": 0.312,
+   "entities": 37,
+   "relations": 51,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT (1).txt",
+   "chars": 38733,
+   "seconds": 0.202,
+   "entities": 26,
+   "relations": 25,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT.txt",
+   "chars": 79052,
+   "seconds": 0.396,
+   "entities": 48,
+   "relations": 47,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/BLACKSTONEGSOLONG-SHORTCREDITINCOMEFUND_05_11_2020-EX-99.(K)(1)-SERVICE AGREEMENT.txt",
+   "chars": 52334,
+   "seconds": 0.242,
+   "entities": 22,
+   "relations": 21,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement.txt",
+   "chars": 15871,
+   "seconds": 0.211,
+   "entities": 21,
+   "relations": 20,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/CARDAX,INC_08_19_2014-EX-10.1-COLLABORATION AGREEMENT.txt",
+   "chars": 56539,
+   "seconds": 0.49,
+   "entities": 55,
+   "relations": 57,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/DIVERSINETCORP_03_01_2012-EX-4-RESELLER AGREEMENT.txt",
+   "chars": 75389,
+   "seconds": 0.33,
+   "entities": 37,
+   "relations": 36,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/ENERGOUSCORP_03_16_2017-EX-10.24-STRATEGIC ALLIANCE AGREEMENT.txt",
+   "chars": 81926,
+   "seconds": 0.445,
+   "entities": 53,
+   "relations": 52,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/EbixInc_20010515_10-Q_EX-10.3_4049767_EX-10.3_Co-Branding Agreement.txt",
+   "chars": 42972,
+   "seconds": 0.46,
+   "entities": 56,
+   "relations": 58,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/EdietsComInc_20001030_10QSB_EX-10.4_2606646_EX-10.4_Co-Branding Agreement.txt",
+   "chars": 64192,
+   "seconds": 0.43,
+   "entities": 48,
+   "relations": 52,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/ExactSciencesCorp_20180822_8-K_EX-10.1_11331629_EX-10.1_Promotion Agreement.txt",
+   "chars": 159187,
+   "seconds": 0.848,
+   "entities": 112,
+   "relations": 111,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/FOUNDATIONMEDICINE,INC_02_02_2015-EX-10.2-Collaboration Agreement.txt",
+   "chars": 172142,
+   "seconds": 5.336,
+   "entities": 358,
+   "relations": 422,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement.txt",
+   "chars": 105662,
+   "seconds": 0.798,
+   "entities": 106,
+   "relations": 140,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/GOOSEHEADINSURANCE,INC_04_02_2018-EX-10.6-Franchise Agreement.txt",
+   "chars": 300768,
+   "seconds": 0.582,
+   "entities": 66,
+   "relations": 70,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/GRANTIERRAENERGYINC_05_07_2012-EX-10.6-TRANSPORTATION CONTRACT.txt",
+   "chars": 229670,
+   "seconds": 0.378,
+   "entities": 39,
+   "relations": 38,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/GWG HOLDINGS, INC. - ORDERLY MARKETING AGREEMENT.txt",
+   "chars": 25450,
+   "seconds": 0.176,
+   "entities": 20,
+   "relations": 19,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/GridironBionutrientsInc_20171206_8-K_EX-10.1_10972555_EX-10.1_Endorsement Agreement.txt",
+   "chars": 29208,
+   "seconds": 0.2,
+   "entities": 18,
+   "relations": 17,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1).txt",
+   "chars": 148691,
+   "seconds": 0.776,
+   "entities": 104,
+   "relations": 117,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/HealthcentralCom_19991108_S-1A_EX-10.27_6623292_EX-10.27_Co-Branding Agreement.txt",
+   "chars": 45042,
+   "seconds": 0.377,
+   "entities": 46,
+   "relations": 45,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/INKTOMICORP_06_08_1998-EX-10.14-SOFTWARE HOSTING AGREEMENT.txt",
+   "chars": 70664,
+   "seconds": 0.371,
+   "entities": 43,
+   "relations": 45,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/INTELLIGENTHIGHWAYSOLUTIONS,INC_01_18_2018-EX-10.1-Strategic Alliance Agreement.txt",
+   "chars": 8288,
+   "seconds": 0.106,
+   "entities": 8,
+   "relations": 7,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/IdeanomicsInc_20160330_10-K_EX-10.26_9512211_EX-10.26_Content License Agreement.txt",
+   "chars": 40866,
+   "seconds": 0.499,
+   "entities": 54,
+   "relations": 68,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing Agreement.txt",
+   "chars": 39588,
+   "seconds": 0.197,
+   "entities": 19,
+   "relations": 18,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/InnerscopeHearingTechnologiesInc_20181109_8-K_EX-10.6_11419704_EX-10.6_Distributor Agreement.txt",
+   "chars": 22396,
+   "seconds": 0.189,
+   "entities": 20,
+   "relations": 19,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/KIROMICBIOPHARMA,INC_05_11_2020-EX-10.23-CONSULTING AGREEMENT.txt",
+   "chars": 18403,
+   "seconds": 0.146,
+   "entities": 8,
+   "relations": 7,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/LECLANCHE\u0301 S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT.txt",
+   "chars": 20380,
+   "seconds": 0.21,
+   "entities": 8,
+   "relations": 7,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement.txt",
+   "chars": 46255,
+   "seconds": 0.295,
+   "entities": 26,
+   "relations": 25,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/LiquidmetalTechnologiesInc_20200205_8-K_EX-10.1_11968198_EX-10.1_Development Agreement.txt",
+   "chars": 83972,
+   "seconds": 0.439,
+   "entities": 47,
+   "relations": 46,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/MARTINMIDSTREAMPARTNERSLP_01_23_2004-EX-10.3-TRANSPORTATION SERVICES AGREEMENT.txt",
+   "chars": 13995,
+   "seconds": 0.22,
+   "entities": 13,
+   "relations": 13,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT.txt",
+   "chars": 249359,
+   "seconds": 0.457,
+   "entities": 40,
+   "relations": 45,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/NEXSTARFINANCEHOLDINGSINC_03_27_2002-EX-10.26-OUTSOURCING AGREEMENT.txt",
+   "chars": 120459,
+   "seconds": 0.475,
+   "entities": 52,
+   "relations": 58,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/NlsPharmaceuticsLtd_20200228_F-1_EX-10.14_12029046_EX-10.14_Development Agreement.txt",
+   "chars": 67932,
+   "seconds": 0.302,
+   "entities": 33,
+   "relations": 32,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/OASYSMOBILE,INC_07_05_2001-EX-10.17-OUTSOURCING AGREEMENT.txt",
+   "chars": 58860,
+   "seconds": 0.459,
+   "entities": 65,
+   "relations": 68,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT.txt",
+   "chars": 159336,
+   "seconds": 5.274,
+   "entities": 153,
+   "relations": 165,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT.txt",
+   "chars": 120178,
+   "seconds": 1.008,
+   "entities": 114,
+   "relations": 134,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/PhoenixNewMediaLtd_20110421_F-1_EX-10.17_6958322_EX-10.17_Content License Agreement.txt",
+   "chars": 25060,
+   "seconds": 0.142,
+   "entities": 15,
+   "relations": 14,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement1.txt",
+   "chars": 117118,
+   "seconds": 0.424,
+   "entities": 45,
+   "relations": 44,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement.txt",
+   "chars": 61710,
+   "seconds": 0.195,
+   "entities": 15,
+   "relations": 14,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_2002-EX-10.13-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT.txt",
+   "chars": 27714,
+   "seconds": 0.751,
+   "entities": 26,
+   "relations": 34,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/SYKESHEALTHPLANSERVICESINC_04_24_1998-EX-10.14-OUTSOURCING AGREEMENT.txt",
+   "chars": 12852,
+   "seconds": 0.216,
+   "entities": 16,
+   "relations": 15,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/TELEGLOBEINTERNATIONALHOLDINGSLTD_03_29_2004-EX-10.10-CONSTRUCTION AND MAINTENANCE AGREEMENT.txt",
+   "chars": 94266,
+   "seconds": 0.341,
+   "entities": 4,
+   "relations": 3,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/ULTRAGENYXPHARMACEUTICALINC_12_23_2013-EX-10.9-SUPPLY AGREEMENT.txt",
+   "chars": 14592,
+   "seconds": 0.619,
+   "entities": 16,
+   "relations": 15,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/VertexEnergyInc_20200113_8-K_EX-10.1_11943624_EX-10.1_Marketing Agreement.txt",
+   "chars": 45072,
+   "seconds": 1.56,
+   "entities": 39,
+   "relations": 38,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/XYBERNAUTCORP_07_12_2002-EX-4-SPONSORSHIP AGREEMENT.txt",
+   "chars": 48489,
+   "seconds": 0.527,
+   "entities": 31,
+   "relations": 34,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement.txt",
+   "chars": 52106,
+   "seconds": 0.415,
+   "entities": 34,
+   "relations": 33,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/ZogenixInc_20190509_10-Q_EX-10.2_11663313_EX-10.2_Distributor Agreement.txt",
+   "chars": 175770,
+   "seconds": 1.569,
+   "entities": 122,
+   "relations": 191,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Alaska Communications Systems Group, Inc._Investment Group.txt",
+   "chars": 337048,
+   "seconds": 13.712,
+   "entities": 250,
+   "relations": 394,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Alexion Pharmaceuticals, Inc._AstraZeneca PLC.txt",
+   "chars": 434639,
+   "seconds": 8.82,
+   "entities": 298,
+   "relations": 493,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Altabancorp_Glacier Bancorp, Inc..txt",
+   "chars": 217635,
+   "seconds": 1.125,
+   "entities": 182,
+   "relations": 232,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/At Home Group Inc._Hellman_Friedman LLC (A&R).txt",
+   "chars": 315031,
+   "seconds": 1.035,
+   "entities": 141,
+   "relations": 175,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Bryn Mawr Bank Corporation_WSFS Financial Corporation.txt",
+   "chars": 320980,
+   "seconds": 9.923,
+   "entities": 270,
+   "relations": 341,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/CIT Group Inc._First Citizens BancShares, Inc..txt",
+   "chars": 355778,
+   "seconds": 5.73,
+   "entities": 185,
+   "relations": 269,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Cantel Medical Corp._STERIS plc.pdf||Cantel Medical Corp._STERIS plc. Amendment No. 1.txt",
+   "chars": 381033,
+   "seconds": 10.194,
+   "entities": 277,
+   "relations": 513,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Capstead_Mortgage_Corp_Benefit_Street_Partners.pdf||Capstead_Mortgage_Corp_Benefit_Street_Partners_Amendment No.1.txt",
+   "chars": 418272,
+   "seconds": 10.392,
+   "entities": 282,
+   "relations": 470,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Chiasma, Inc._Amryt Pharma plc.txt",
+   "chars": 399270,
+   "seconds": 10.65,
+   "entities": 308,
+   "relations": 462,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Columbia_Property_Pacific_Investment_Management.txt",
+   "chars": 316348,
+   "seconds": 1.475,
+   "entities": 234,
+   "relations": 250,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Concho Resources Inc._ConocoPhillips.txt",
+   "chars": 360547,
+   "seconds": 1.098,
+   "entities": 147,
+   "relations": 184,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Constellation Pharmaceuticals, Inc._MorphoSys AG.txt",
+   "chars": 260492,
+   "seconds": 1.125,
+   "entities": 156,
+   "relations": 177,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Contango_Oil_&_Gas_KKR_&_Co.txt",
+   "chars": 999236,
+   "seconds": 17.445,
+   "entities": 689,
+   "relations": 1249,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Cooper Tire _ Rubber Company_The Goodyear Tire _ Rubber Company.txt",
+   "chars": 390174,
+   "seconds": 10.362,
+   "entities": 260,
+   "relations": 414,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Core-Mark Holding Company, Inc._Performance Food Group Company.txt",
+   "chars": 350475,
+   "seconds": 6.686,
+   "entities": 232,
+   "relations": 506,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/CoreSite_Realty_Corporation_American_Tower_Corporation.txt",
+   "chars": 334240,
+   "seconds": 12.734,
+   "entities": 261,
+   "relations": 336,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Covanta_Holding_Corporation_EQT_Holdings_AB.txt",
+   "chars": 327439,
+   "seconds": 6.596,
+   "entities": 254,
+   "relations": 487,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Dime Community Bancshares, Inc._Bridge Bancorp, Inc..txt",
+   "chars": 471062,
+   "seconds": 1.31,
+   "entities": 193,
+   "relations": 245,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Echo_Global_Logistics_The_Jordan_Company_L_P.txt",
+   "chars": 259028,
+   "seconds": 0.663,
+   "entities": 90,
+   "relations": 89,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Flagstar Bancorp, Inc._New York Community Bancorp, Inc..txt",
+   "chars": 345120,
+   "seconds": 1.243,
+   "entities": 182,
+   "relations": 238,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Flexion_Therapeutics_Pacira_BioSciences.txt",
+   "chars": 429055,
+   "seconds": 20.944,
+   "entities": 384,
+   "relations": 715,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Foundation Building Materials, Inc._American Securities LLC.txt",
+   "chars": 236805,
+   "seconds": 1.117,
+   "entities": 109,
+   "relations": 128,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Front Yard Residential Corporation_Investment Group.pdf||Front Yard Residential Corporation Investment Group Amendment No. 1.txt",
+   "chars": 342623,
+   "seconds": 1.793,
+   "entities": 167,
+   "relations": 184,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/GenMark Diagnostics, Inc._Roche Holding Ltd.txt",
+   "chars": 321754,
+   "seconds": 11.988,
+   "entities": 208,
+   "relations": 382,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/HMS Holdings Corp._Veritas Capital.txt",
+   "chars": 298479,
+   "seconds": 7.605,
+   "entities": 248,
+   "relations": 410,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/J_Alexander_s_Holdings_Inc_SPB_Hospitality_LLC.txt",
+   "chars": 307782,
+   "seconds": 12.861,
+   "entities": 258,
+   "relations": 483,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Kadmon_Holdings_Sanofi_SA_Merger_Agreement.txt",
+   "chars": 283908,
+   "seconds": 7.885,
+   "entities": 235,
+   "relations": 416,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Kindred Biosciences, Inc._Elanco Animal Health Incorporated.pdf||Kindred_Biosciences_Inc_Elanco_Animal_Health_Incorporated Amendment No.1.txt",
+   "chars": 276569,
+   "seconds": 7.892,
+   "entities": 210,
+   "relations": 368,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Knoll_Inc_Herman_Miller_Inc.pdf.txt",
+   "chars": 392259,
+   "seconds": 8.504,
+   "entities": 227,
+   "relations": 383,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Luminex Corporation_DiaSorin S.p.A..txt",
+   "chars": 291405,
+   "seconds": 8.518,
+   "entities": 236,
+   "relations": 429,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/MGM_Growth_Properties_LLC_VICI_Properties_Inc.txt",
+   "chars": 553965,
+   "seconds": 16.49,
+   "entities": 354,
+   "relations": 814,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/MTS Systems Corporation_Amphenol Corporation.txt",
+   "chars": 302220,
+   "seconds": 8.973,
+   "entities": 229,
+   "relations": 409,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Marlin Business Services Corp._HPS Investment Partners, LLC.txt",
+   "chars": 320625,
+   "seconds": 16.621,
+   "entities": 282,
+   "relations": 426,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Maxim Integrated Products, Inc._Analog Devices, Inc..txt",
+   "chars": 359419,
+   "seconds": 1.447,
+   "entities": 174,
+   "relations": 197,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Meredith Corporation_Gray Television, Inc..pdf||Meredith Corporation_Gray Television, Inc. Amendment No.1.txt",
+   "chars": 417069,
+   "seconds": 20.287,
+   "entities": 316,
+   "relations": 625,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Meridian Bancorp, Inc._Independent Bank Corp..txt",
+   "chars": 338698,
+   "seconds": 1.183,
+   "entities": 180,
+   "relations": 193,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/New Senior Investment Group Inc._Ventas, Inc..txt",
+   "chars": 312317,
+   "seconds": 7.387,
+   "entities": 186,
+   "relations": 350,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Oaktree_Strategic_Income_Oaktree_Fund_Advisors.txt",
+   "chars": 253599,
+   "seconds": 1.248,
+   "entities": 160,
+   "relations": 225,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Pacific Mercantile Bancorp_Banc of California, Inc..txt",
+   "chars": 243691,
+   "seconds": 0.92,
+   "entities": 162,
+   "relations": 163,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Prevail Therapeutics Inc._Eli Lilly and Company.txt",
+   "chars": 258677,
+   "seconds": 8.172,
+   "entities": 253,
+   "relations": 399,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Protective Insurance Corporation_The Progressive Corporation.txt",
+   "chars": 266759,
+   "seconds": 7.4,
+   "entities": 159,
+   "relations": 263,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/QEP Resources, Inc._Diamondback Energy, Inc..txt",
+   "chars": 361027,
+   "seconds": 1.079,
+   "entities": 153,
+   "relations": 191,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/QTS Realty Trust, Inc._The Blackstone Group Inc..txt",
+   "chars": 442222,
+   "seconds": 15.284,
+   "entities": 309,
+   "relations": 639,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Raven Industries, Inc._CNH Industrial N.V..txt",
+   "chars": 206216,
+   "seconds": 1.568,
+   "entities": 186,
+   "relations": 254,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/RealPage, Inc._Thoma Bravo, L.P..txt",
+   "chars": 373985,
+   "seconds": 1.184,
+   "entities": 178,
+   "relations": 200,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Telenav, Inc._Management Led Buyout.pdf||Telenav, Inc._Management Led Buyout Amendment No. 1.txt",
+   "chars": 279637,
+   "seconds": 15.272,
+   "entities": 266,
+   "relations": 545,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/The_ExOne_Company~Desktop_Metal.txt",
+   "chars": 348782,
+   "seconds": 10.592,
+   "entities": 250,
+   "relations": 385,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Translate_Bio_Sanofi_SA.txt",
+   "chars": 269416,
+   "seconds": 10.674,
+   "entities": 200,
+   "relations": 335,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Varian Medical Systems, Inc._Siemens Healthineers AG.txt",
+   "chars": 288268,
+   "seconds": 8.889,
+   "entities": 186,
+   "relations": 415,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Weingarten Realty Investors_Kimco Realty Corporation.txt",
+   "chars": 355835,
+   "seconds": 9.473,
+   "entities": 211,
+   "relations": 410,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Zix_Corporation_Open_Text_Corporation.txt",
+   "chars": 374403,
+   "seconds": 1.541,
+   "entities": 186,
+   "relations": 205,
+   "warnings": []
+  }
+ ]
+}

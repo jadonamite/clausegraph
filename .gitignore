@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.hydradb/
+data/
+results/raw/
+workbench/
+credentials/
+results/**/log_*.txt

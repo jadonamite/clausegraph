@@ -1,0 +1,95 @@
+{
+ "queries": 10,
+ "by_k": {
+  "1": {
+   "all": {
+    "precision": 3.697352669097241,
+    "recall": 20.0
+   },
+   "contractnli": {
+    "precision": 3.697352669097241,
+    "recall": 20.0
+   }
+  },
+  "2": {
+   "all": {
+    "precision": 2.2286193708358706,
+    "recall": 24.435261707988982
+   },
+   "contractnli": {
+    "precision": 2.2286193708358706,
+    "recall": 24.435261707988982
+   }
+  },
+  "4": {
+   "all": {
+    "precision": 1.0918153847848957,
+    "recall": 24.435261707988982
+   },
+   "contractnli": {
+    "precision": 1.0918153847848957,
+    "recall": 24.435261707988982
+   }
+  },
+  "8": {
+   "all": {
+    "precision": 1.3374220260887846,
+    "recall": 61.41014755273784
+   },
+   "contractnli": {
+    "precision": 1.3374220260887846,
+    "recall": 61.41014755273784
+   }
+  },
+  "16": {
+   "all": {
+    "precision": 0.7738222435655885,
+    "recall": 78.75033020113966
+   },
+   "contractnli": {
+    "precision": 0.7738222435655885,
+    "recall": 78.75033020113966
+   }
+  },
+  "32": {
+   "all": {
+    "precision": 0.4231637217861247,
+    "recall": 88.75033020113966
+   },
+   "contractnli": {
+    "precision": 0.4231637217861247,
+    "recall": 88.75033020113966
+   }
+  },
+  "64": {
+   "all": {
+    "precision": 0.2938275450864358,
+    "recall": 88.75033020113966
+   },
+   "contractnli": {
+    "precision": 0.2938275450864358,
+    "recall": 88.75033020113966
+   }
+  }
+ },
+ "latency_ms": {
+  "p50": 6330.332207995525,
+  "p95": 7886.1735840037,
+  "mean": 6513.822175098903
+ },
+ "config": {
+  "name": "smoke",
+  "namespace": null,
+  "level": "balanced",
+  "depth": 2,
+  "strategy": null,
+  "rerank": null,
+  "k": 20,
+  "max_nodes": 200,
+  "budget": 6000,
+  "relations": null,
+  "no_passages": false
+ },
+ "cost_usd_per_query": 0.0,
+ "mean_hits": 50.8
+}
