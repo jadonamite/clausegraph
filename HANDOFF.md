@@ -1,3 +1,64 @@
+# ClauseGraph handoff, 14 December 2026 (product build)
+
+Prove It closes **Tue Dec 15, 04:30 Lagos**. Nothing is pushed or deployed.
+
+## What works (checked with curl on the test library)
+- `POST /ask` → plan (NIM `nemotron-3-ultra`, thinking off) → `check_answerable` on the library catalog →
+  graph route → clause cards → NIM answer → `check_citations`.
+- Cards carry: section, wording in force as of the date, version history, defined terms (USES), cited
+  sections (REFERS_TO), the graph path, and the exact character span.
+- **as_of**: NEON 14.1 as of 1997-06-01 gives the original two-year term; today it gives the 1999
+  amendment ("through March 31, 2004"). Federated: 2005 gives the original Administration and Risk
+  Management wording; today gives the 2009 wording plus the 2016 Exhibit A addition.
+- **NEON bug fixed**: version facts are written with explicit evidence source ids (no call source_id),
+  so re-ingesting a document with replace_source no longer retires them. A replace with no located
+  target (15.11) becomes an add. Verified after three ingests of the families.
+- **Refusals**: "Acme rocket fuel ... lunar royalties" and "Halvorsen Realty lease" are refused plainly.
+- `GET /clause/{id}`, `/versions/{id}`, `/contracts`, `/health`, and the page at `/`.
+- Typical latency 15–30 s (two NIM chat calls + check_answerable ~5 s).
+
+## Results so far
+NIM vector baseline (RCTS 500, `nemotron-3.5-embed-8b`, top 64), `results/<split>/nim_vector.json`:
+
+| split | 2,000 chars | 8,000 chars | k=64 |
+|---|---|---|---|
+| test (776 q) | 26.5 / 8.3 | 49.2 / 4.1 | 67.3 / 2.0 |
+| dev (180 q)  | 16.4 / 4.2 | 32.6 / 2.3 | 49.8 / 1.2 |
+
+Recall / precision, %. Zero vectors: test 4,531 of 34,180 chunks (4,519 blank, 12 NIM content-screen rejections).
+ClauseGraph retrieval and the refusal set have **not been run yet**.
+
+## Infra (read this before restarting anything)
+- HydraDB store is now `.hydradb/app-store2` (set in `.hydradb/compose.env`). It holds `clausegraph-app`
+  (72 test contracts + 5 family docs), `clausegraph-app-catalog`, and a **partial** `clausegraph-dev-app`
+  (ingest died at ~135/145 when the machine restarted).
+- **A local HydraDB store becomes read-only after a container restart** (SlateDB on LocalFileSystem has
+  no conditional put). app-store2 has been restarted, so it now serves reads only. The app and the
+  benchmark only read. Any new ingest needs a fresh store directory and must finish in one container lifetime.
+- `.hydradb/app-store` is the first, wedged library store; keep or delete.
+- Untyped `g.search`/`check_answerable` on the full library take ~25 s+; that is why the catalog exists.
+- Embedding cache `.cache/embeddings.sqlite` holds all test and dev chunks and queries.
+
+## Run it
+```bash
+sg docker -c 'docker compose --env-file .hydradb/compose.env up -d'
+.venv/bin/uvicorn clausegraph.api:app --port 8765 --workers 1     # then open localhost:8765
+.venv/bin/python -m clausegraph.qa "Under the NEON distributor agreement, when does the term end?" --as-of 1997-06-01
+```
+
+## What's left, in order
+1. ClauseGraph benchmark on test (reads only, cached vectors, ~20 min):
+   `.venv/bin/python bench/run_nim.py --split test --method clausegraph --w-lex 1.0` (also `--w-lex 0`).
+   Dev tuning needs `clausegraph-dev-app` complete: re-ingest dev into a fresh store
+   (`mkdir .hydradb/app-store3{,-cache}`, point compose.env at it, ingest test+families+dev in one run).
+2. Refusal set: `.venv/bin/python bench/run_refusal.py --split test --sample 100`.
+3. README results table, then ask Jadon before push/deploy.
+
+Known weak spots: parser misses some "Section X.Y" headings (NEON Articles 13–15), so some cards
+carry a neighbouring section's name; card ranking for library-wide questions is cosine+lexical only.
+
+---
+
 # ClauseGraph handoff, 13 December 2026
 
 Where the work stands, how to pick it up on another machine, and what comes next. The running log of
