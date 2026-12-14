@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import bisect
 import hashlib
 import os
 import re
@@ -26,6 +27,7 @@ SCHEMA = {
         {"type": "HAS_SECTION", "from": {"types": ["Agreement"]}, "to": {"types": ["Section"]}},
         {"type": "DEFINES", "from": {"types": ["Section", "Agreement"]}, "to": {"types": ["DefinedTerm"]}},
         {"type": "REFERS_TO", "from": {"types": ["Section"]}, "to": {"types": ["Section"]}},
+        {"type": "USES", "from": {"types": ["Section"]}, "to": {"types": ["DefinedTerm"]}},
     ],
 }
 
@@ -55,8 +57,12 @@ def _slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40] or "x"
 
 
-def facts_for(source_id: str, text: str, c: Contract) -> dict:
-    """Entities and relations for one contract, each relation citing the exact span it rests on."""
+def facts_for(source_id: str, text: str, c: Contract, links: bool = False) -> dict:
+    """Entities and relations for one contract, each relation citing the exact span it rests on.
+
+    links=True (the v3 graph) also stores each DefinedTerm's defining sentence as start/end, and a USES
+    link from every Section to each defined term it uses outside its own definition. Off, the facts
+    are exactly the v2 graph's."""
     key = doc_key(source_id)
     agreement = f"agreement:{key}"
     title = c.title or source_id.rsplit("/", 1)[-1]
@@ -88,7 +94,8 @@ def facts_for(source_id: str, text: str, c: Contract) -> dict:
     for d in c.definitions:
         tid = f"definedterm:{key}-{_slug(d.term)}"
         if not any(e["id"] == tid for e in entities):
-            entities.append({"id": tid, "type": "DefinedTerm", "name": d.term})
+            props = {"start": d.span.start, "end": d.span.end} if links else None
+            entities.append({"id": tid, "type": "DefinedTerm", "name": d.term, **({"properties": props} if props else {})})
         src = f"section:{key}-{d.section_index}" if d.section_index is not None else agreement
         relations.append({"from_entity": src, "type": "DEFINES", "to_entity": tid, "evidence": ev(d.span)})
 
@@ -101,4 +108,29 @@ def facts_for(source_id: str, text: str, c: Contract) -> dict:
             continue
         seen.add((src, dst, x.span.start))
         relations.append({"from_entity": src, "type": "REFERS_TO", "to_entity": dst, "evidence": ev(x.span)})
+    if links:
+        relations += _uses(key, text, c)
     return {"entities": entities, "relations": relations}
+
+
+def _uses(key: str, text: str, c: Contract) -> list[dict]:
+    """Section -USES-> DefinedTerm, one per pair, on the first capitalised whole-term use outside the
+    term's own defining sentence. Longest terms match first, so "Company Material Adverse Effect" is
+    not also counted as "Material Adverse Effect" at the same position."""
+    if not c.definitions or not c.sections:
+        return []
+    defs = {d.term: d for d in c.definitions}
+    rx = re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(t) for t in sorted(defs, key=len, reverse=True)) + r")(?![\w-])")
+    starts = [s.span.start for s in c.sections]
+    seen, out = set(), []
+    for m in rx.finditer(text):
+        d = defs[m.group()]
+        if d.span.start <= m.start() < d.span.end:
+            continue
+        i = bisect.bisect_right(starts, m.start()) - 1
+        if i < 0 or m.start() >= c.sections[i].span.end or (i, d.term) in seen:
+            continue
+        seen.add((i, d.term))
+        out.append({"from_entity": f"section:{key}-{i}", "type": "USES", "to_entity": f"definedterm:{key}-{_slug(d.term)}",
+                    "evidence": [{"quote": m.group(), "start_offset": m.start(), "end_offset": m.end()}]})
+    return out

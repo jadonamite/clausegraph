@@ -25,7 +25,7 @@ All methods are scored with the paper's scorer at equal characters returned. Rec
 |---|---|---|
 | BM25 over 500-char chunks | 7.0 / 1.2 | 12.0 / 0.6 |
 | SelfGraph retrieval alone (depth 2) | 17.8 / 3.8 | 28.2 / 1.7 |
-| Plain-text routing, no graph (`bench/run_twostage.py`) | 36.0 / 8.8 | 52.5 / 5.8 |
+| Plain-text routing, no graph (`bench/run_twostage.py`) | 36.0 / 9.2 | 52.5 / 5.8 |
 | Graph routing, then sections and windows (`--mode route --depth 0`) | 40.0 / 9.1 | 56.5 / 5.1 |
 
 - **Routing:** the graph finds the right contract for 168 of 180 questions (93%): ContractNLI 58/60,

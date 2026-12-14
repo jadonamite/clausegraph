@@ -34,7 +34,7 @@ def _read(source_id: str, _cache: dict = {}) -> str:  # noqa: B006
 from score import load_split, save_ranked, score, table  # noqa: E402
 
 
-SEARCH_KEYS = ("mode", "sections", "width", "depth", "strategy", "rerank", "k", "max_nodes", "budget", "relations", "no_passages", "level", "namespace", "split")
+SEARCH_KEYS = ("mode", "sections", "xref", "defs", "follow", "per", "width", "depth", "strategy", "rerank", "k", "max_nodes", "budget", "relations", "no_passages", "level", "namespace", "split")
 
 
 async def _worker_async(opts: dict, queries: list[str]) -> list[tuple[list, float]]:
@@ -44,7 +44,8 @@ async def _worker_async(opts: dict, queries: list[str]) -> list[tuple[list, floa
         for q in queries:
             if opts["mode"] == "route":
                 hits, r, secs = await clauses(g, q, _read, width=opts["width"], depth=opts["depth"],
-                                              sections=opts["sections"], walk=opts["depth"] > 0)
+                                              sections=opts["sections"], walk=opts["depth"] > 0,
+                                              xref=opts["xref"], defs=opts["defs"], follow=opts["follow"], per=opts["per"])
                 out.append(([(h.source_id, h.start, h.end) for h in hits], secs, r.walk_failed))
                 continue
             res = await search(g, q, depth=opts["depth"], strategy=opts["strategy"], rerank=opts["rerank"],
@@ -92,6 +93,10 @@ def main() -> int:
     ap.add_argument("--mode", default="walk", choices=["walk", "route"],
                     help="walk: SelfGraph retrieve only; route: route to the contract through the graph first")
     ap.add_argument("--sections", type=int, default=12)
+    ap.add_argument("--xref", action="store_true", help="route mode: follow REFERS_TO from the top sections")
+    ap.add_argument("--defs", action="store_true", help="route mode: follow USES to definitions (v3 graph)")
+    ap.add_argument("--follow", type=int, default=3, help="how many top sections have their links followed")
+    ap.add_argument("--per", type=int, default=2, help="linked windows kept per section and link type")
     ap.add_argument("--width", type=int, default=600)
     ap.add_argument("--depth", type=int, default=2, help="walk depth; 0 with --mode route skips the walk")
     ap.add_argument("--strategy", default=None, choices=[None, "bfs", "dfs", "ppr"])

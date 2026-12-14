@@ -20,7 +20,7 @@ characters to return.
 |---|---|---|
 | BM25 over 500-character chunks | 7.0 / 1.2 | 12.0 / 0.6 |
 | SelfGraph retrieval on its own | 17.8 / 3.8 | 28.2 / 1.7 |
-| Plain-text routing: BM25 picks the contract, then its best passages | 36.0 / 8.8 | 52.5 / 5.8 |
+| Plain-text routing: BM25 picks the contract, then its best passages | 36.0 / 9.2 | 52.5 / 5.8 |
 | **ClauseGraph: graph routing (party to agreement), then sections and passages** | **40.0 / 9.1** | **56.5 / 5.1** |
 
 ClauseGraph picks the right contract for 168 of 180 questions; plain-text routing gets 166. The

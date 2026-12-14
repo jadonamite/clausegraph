@@ -21,6 +21,7 @@ data:
 	echo "$(DATA_SHA256)  data/download/legalbenchrag.zip" | shasum -a 256 -c -
 	unzip -q -o data/download/legalbenchrag.zip 'corpus/*' 'benchmarks/*' -d data/
 	test "$$(find data/corpus -type f | wc -l | tr -d ' ')" = 714
+	$(PY) bench/corpus_names.py
 
 splits:
 	$(PY) bench/splits.py
