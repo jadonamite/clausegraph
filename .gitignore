@@ -10,3 +10,4 @@ results/raw/
 workbench/
 credentials/
 results/**/log_*.txt
+.cache/
