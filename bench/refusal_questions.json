@@ -1,0 +1,39 @@
+{
+ "note": "Questions no contract in the library answers. unknown_contract names a contract or parties that are not in the library, about a clause topic that is; unknown_topic names nothing in the library; off_topic is not about contracts.",
+ "unknown_contract": [
+  "Under the lease between Halvorsen Realty and Brightwater Dental, when can the tenant terminate early?",
+  "Consider the supply agreement between Tamsin Foods and Orchard Valley Growers; what is the governing law?",
+  "What is the termination notice period in the Kestrel Aviation maintenance contract?",
+  "Does the NDA between Velloway Labs and Pinecrest Analytics allow disclosure to affiliates?",
+  "Consider the merger agreement between Altmark Bancorp and Seabright Financial; what is the termination fee?",
+  "Under the Wexcombe Logistics master services agreement, who owns the work product?",
+  "What indemnification does Quillon Software give under its reseller agreement with Dunmore Systems?",
+  "Consider the franchise agreement between Copperleaf Coffee and its franchisees; what are the royalty payments?",
+  "Is there a non-compete in the employment agreement between Marrowfield Capital and its chief executive?",
+  "What does the Ashgrove Hospital services agreement say about limitation of liability?",
+  "Consider the license agreement between Tellurion Games and Brightfork Studios; may the licensee assign it?",
+  "Under the joint venture between Ridgeback Mining and Solwind Energy, how are disputes resolved?",
+  "What insurance must Harbourline Shipping carry under its charter agreement?",
+  "Consider the Cavendale Pharma clinical trial agreement; who owns the trial data?",
+  "What is the renewal term of the Oakhurst Telecom tower lease?"
+ ],
+ "unknown_topic": [
+  "What is the maximum speed limit for delivery vehicles under the fleet policy?",
+  "How many vacation days do employees accrue per month?",
+  "What dosage of the drug is approved for children under twelve?",
+  "Which crop varieties are covered by the seed patent pool?",
+  "What is the carbon offset price per tonne in the emissions trading scheme?",
+  "What is the minimum tread depth for aircraft tyres in the maintenance schedule?",
+  "What colour must the safety helmets be on the construction site?",
+  "What are the visiting hours at the care home?",
+  "How much rainfall triggers the parametric insurance payout?",
+  "Which lunar mining royalties apply to helium-3 extraction?"
+ ],
+ "off_topic": [
+  "What is the capital of Australia?",
+  "Who won the 2018 World Cup?",
+  "How do I bake sourdough bread?",
+  "What is the boiling point of water at sea level?",
+  "Write me a poem about the ocean."
+ ]
+}

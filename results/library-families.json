@@ -1,0 +1,152 @@
+{
+ "namespace": "clausegraph-app",
+ "documents": 5,
+ "seconds": 10.7,
+ "amendments": [
+  {
+   "source_id": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT.txt",
+   "amends": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT.txt",
+   "effective": "2009-03-30",
+   "operations": [
+    {
+     "kind": "replace",
+     "target": "Administration and Risk Management",
+     "section": "section:7388b6aa5e75-amd-exhibit-section-administration-and-risk-",
+     "located": true
+    },
+    {
+     "kind": "modify",
+     "target": "",
+     "section": null,
+     "located": false
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_SECONDAMENDMENT.txt",
+   "amends": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT.txt",
+   "effective": "2016-03-01",
+   "operations": [
+    {
+     "kind": "add",
+     "target": "A",
+     "section": "section:7388b6aa5e75-add-ce757d4f83a0-0",
+     "located": true
+    },
+    {
+     "kind": "modify",
+     "target": "",
+     "section": null,
+     "located": false
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_Amendment.txt",
+   "amends": "cuad/NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_New.txt",
+   "effective": "1999-01-01",
+   "operations": [
+    {
+     "kind": "add",
+     "target": "1",
+     "section": "section:1006b39387bf-add-9d79103ee11c-0",
+     "located": true
+    },
+    {
+     "kind": "replace",
+     "target": "3.1",
+     "section": "section:1006b39387bf-amd-section-3-1",
+     "located": true
+    },
+    {
+     "kind": "replace",
+     "target": "14.1",
+     "section": "section:1006b39387bf-amd-section-14-1",
+     "located": true
+    },
+    {
+     "kind": "replace",
+     "target": "14.2",
+     "section": "section:1006b39387bf-39",
+     "located": true
+    },
+    {
+     "kind": "modify",
+     "target": "2.1",
+     "section": "section:1006b39387bf-amd-section-2-1",
+     "located": true
+    },
+    {
+     "kind": "add",
+     "target": "13.1",
+     "section": "section:1006b39387bf-add-9d79103ee11c-5",
+     "located": true
+    },
+    {
+     "kind": "modify",
+     "target": "15.2",
+     "section": "section:1006b39387bf-43",
+     "located": true
+    },
+    {
+     "kind": "add",
+     "target": "15.11",
+     "section": "section:1006b39387bf-add-9d79103ee11c-7",
+     "located": false
+    },
+    {
+     "kind": "modify",
+     "target": "",
+     "section": null,
+     "located": false
+    }
+   ],
+   "warnings": []
+  }
+ ],
+ "per_document": [
+  {
+   "source_id": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT.txt",
+   "amendment": false,
+   "dated": "2004-01-01",
+   "entities": 10,
+   "relations": 20,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_New.txt",
+   "amendment": false,
+   "dated": "1996-01-01",
+   "entities": 71,
+   "relations": 284,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT.txt",
+   "amendment": true,
+   "dated": "2009-03-30",
+   "entities": 3,
+   "relations": 2,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_SECONDAMENDMENT.txt",
+   "amendment": true,
+   "dated": "2016-03-01",
+   "entities": 4,
+   "relations": 3,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_Amendment.txt",
+   "amendment": true,
+   "dated": "1999-01-01",
+   "entities": 28,
+   "relations": 64,
+   "warnings": []
+  }
+ ],
+ "readiness": null
+}

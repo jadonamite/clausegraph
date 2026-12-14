@@ -235,10 +235,7 @@ async def retrieve(g: SelfGraph, query: str, *, as_of: str | None = None, contra
     if not routed:
         # No contract named: every base contract (amendment text joins through the wording overlay).
         pool = [d.source_id for d in docs.values() if not d.amendment]
-        cands = await candidates_in(pool, qvec, qterms)
-        for c in cands:
-            c.score = c.cos
-        cands.sort(key=lambda c: -c.score)
+        cands = _fuse(await candidates_in(pool, qvec, qterms), w_lex)
         return Retrieval(r, None, cands, False, {}, time.perf_counter() - t0)
 
     sources = [base.source_id] + [a[1] for a in base.amendments if _in_force(a[2], as_of)]
@@ -332,7 +329,7 @@ async def _wording_owner(g: SelfGraph, base: Doc, src: str, s: int, e: int, secs
     return None
 
 
-async def cards(g: SelfGraph, ret: Retrieval, *, as_of: str | None, k: int = 5, width: int = 900) -> list[dict]:
+async def cards(g: SelfGraph, ret: Retrieval, *, as_of: str | None, k: int = 5, width: int = 1200) -> list[dict]:
     docs = await index(g)
     by_source = {d.source_id: d for d in docs.values()}
     out, seen = [], set()
@@ -354,17 +351,34 @@ async def cards(g: SelfGraph, ret: Retrieval, *, as_of: str | None, k: int = 5, 
             sid = c.section_id or await _wording_owner(g, base, c.source_id, c.start, c.end, secs, as_of)
             if sid is None:
                 continue   # amendment boilerplate outside any operative paragraph
-        key = sid or (c.source_id, c.start // 2000)
+        # Across the library, one card per contract: the question is which contracts, not which clauses of one.
+        key = (sid or (c.source_id, c.start // 2000)) if ret.base else base.agreement_id
         if key in seen:
             continue
         seen.add(key)
         new = await card(g, base, sid, c, as_of=as_of, n=len(out) + 1, route=ret.route if ret.base else None,
                          width=width, secs=secs)
-        if any(o["source_id"] == new["source_id"] and min(o["end"], new["end"]) - max(o["start"], new["start"])
+        if len(new["text"]) < 80 or any(o["source_id"] == new["source_id"] and min(o["end"], new["end"]) - max(o["start"], new["start"])
                > 0.5 * (new["end"] - new["start"]) for o in out):
             continue   # the same text under another section's name
         out.append(new)
     return out
+
+
+def _snap(text: str, lo: int, hi: int, start: int, end: int, width: int) -> tuple[int, int]:
+    """Widen [start, end) to about `width` characters, mostly forward (a clause's operative words follow its
+    first match), then snap both ends to a line or sentence boundary inside [lo, hi)."""
+    grow = max(0, width - (end - start))
+    start, end = max(lo, start - grow // 4), min(hi, end + grow - grow // 4)
+    back = max(text.rfind("\n", lo, start + 1), text.rfind(". ", lo, start + 1))
+    if back >= 0 and start - back < 300:
+        start = back + 1
+    fwd = [i for i in (text.find(". ", end - 1, hi), text.find("\n", end - 1, hi)) if i >= 0]
+    if fwd and min(fwd) - end < 300:
+        end = min(fwd) + 1
+    while start < end and text[start].isspace():
+        start += 1
+    return start, end
 
 
 async def card(g: SelfGraph, base: Doc, section_id: str | None, c: Candidate, *, as_of: str | None, n: int,
@@ -394,15 +408,14 @@ async def card(g: SelfGraph, base: Doc, section_id: str | None, c: Candidate, *,
             else:
                 if source != src or not (sec_s <= start < sec_e):
                     source, start, end = src, sec_s, min(sec_e, sec_s + width)
-                pad = max(0, width - (end - start)) // 2      # long one: the matched span, widened
-                start, end = max(sec_s, start - pad), min(sec_e, end + pad)
+                start, end = _snap(read(src), sec_s, sec_e, start, end, width)   # long one: around the match
             if any(v["kind"] not in ("original", None) and v["relation"] == "HAS_WORDING" for v in history):
                 status = "original (later amended)"
         link = await links(g, section_id, p.get("source_id") or base.source_id)
     if status not in ("amended", "added"):
         # Stop at the next section that starts inside the window (a heading the parser missed is still a section).
         inner = [int(q["start"]) for q in ((e.properties or {}) for e in secs.values())
-                 if "start" in q and (q.get("source_id") or base.source_id) == source and start < int(q["start"]) < end]
+                 if "start" in q and (q.get("source_id") or base.source_id) == source and start + 200 < int(q["start"]) < end]
         end = min(inner, default=end)
     text = read(source)[start:end]
     notes = [v for v in history if v["relation"] == "AMENDED_BY" and _in_force(v["effective"], as_of)]
@@ -425,8 +438,25 @@ Rules:
 - Every sentence ends with the clause number(s) it relies on, like [1] or [1, 3].
 - Quote names, numbers, dates and durations exactly as the clause states them.
 - If a clause is marked as amended wording, it is the wording in force; say so when it matters.
-- If the clauses do not answer the question, reply exactly: "The clauses found do not answer this question." [1]
+- Use only the clauses that bear on the question; never mention the others.
+- When the question asks which contracts do something, name each contract that does, one sentence each.
+- If no clause answers the question, reply exactly: "The clauses found do not answer this question." [1]
 - No preamble, no legal advice disclaimers, at most 6 sentences."""
+
+
+async def gate(question: str, p: Plan, catalog: SelfGraph, as_of: str | None) -> tuple[str | None, dict]:
+    """Refuse before retrieval when the library cannot hold the answer: check_answerable over the catalog finds
+    none of the question's terms, or the contract the question names is not in the library. Returns the
+    reason (None to answer) and the report."""
+    ts = list(dict.fromkeys([*p.terms, *([p.contract] if p.contract else [])]))
+    report = await catalog.check_answerable(question, terms=ts, as_of=as_of)
+    rep = report.model_dump(mode="json")
+    status = {t.term: t.status for t in report.terms}
+    if report.verdict == "not_answerable" or all(v == "missing" for v in status.values()):
+        return f"none of {', '.join(repr(t) for t in ts)} appears in any contract.", rep
+    if p.contract and status.get(p.contract) == "missing":
+        return f"no contract or party in the library matches {p.contract!r}.", rep
+    return None, rep
 
 
 def refusal(question: str, reason: str, report: dict | None = None, **extra) -> dict:
@@ -435,19 +465,18 @@ def refusal(question: str, reason: str, report: dict | None = None, **extra) -> 
 
 
 async def ask(question: str, *, as_of: str | None = None, namespace: str = NAMESPACE, k: int = 5,
-              g: SelfGraph | None = None, use_llm: bool = True) -> dict:
+              g: SelfGraph | None = None, catalog: SelfGraph | None = None, use_llm: bool = True) -> dict:
+    """catalog is the library's catalog namespace (library.build_catalog), where check_answerable runs."""
     t0 = time.perf_counter()
-    if g is None:
-        async with library.open_library(namespace, embeddings=False) as g2:
-            return await ask(question, as_of=as_of, namespace=namespace, k=k, g=g2, use_llm=use_llm)
+    if g is None or catalog is None:
+        async with library.open_library(namespace, embeddings=False) as g2, \
+                library.open_library(namespace + "-catalog", embeddings=False) as c2:
+            return await ask(question, as_of=as_of, namespace=namespace, k=k, g=g2, catalog=c2, use_llm=use_llm)
     p = await plan(question) if use_llm else heuristic_plan(question)
     as_of = as_of or p.as_of
-    report = await g.check_answerable(question, terms=p.terms, as_of=as_of)
-    rep = report.model_dump(mode="json")
-    covered = [t for t in report.terms if t.status != "missing"]
-    if report.verdict == "not_answerable" or not covered:
-        return refusal(question, f"none of {', '.join(repr(t) for t in p.terms)} appears in any contract.", rep,
-                       plan=p.__dict__, as_of=as_of, seconds=round(time.perf_counter() - t0, 2))
+    reason, rep = await gate(question, p, catalog, as_of)
+    if reason:
+        return refusal(question, reason, rep, plan=p.__dict__, as_of=as_of, seconds=round(time.perf_counter() - t0, 2))
     ret = await retrieve(g, question, as_of=as_of, contract=p.contract)
     if p.contract and not ret.routed:
         return refusal(question, f"no contract matches {p.contract!r}.", rep, plan=p.__dict__, as_of=as_of,

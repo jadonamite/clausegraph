@@ -1,0 +1,739 @@
+{
+ "namespace": "clausegraph-app",
+ "documents": 77,
+ "seconds": 329.7,
+ "amendments": [
+  {
+   "source_id": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT.txt",
+   "amends": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT.txt",
+   "effective": "2009-03-30",
+   "operations": [
+    {
+     "kind": "replace",
+     "target": "Administration and Risk Management",
+     "section": "section:7388b6aa5e75-amd-exhibit-section-administration-and-risk-",
+     "located": true
+    },
+    {
+     "kind": "modify",
+     "target": "",
+     "section": null,
+     "located": false
+    }
+   ],
+   "warnings": [
+    "relation_superseded"
+   ]
+  },
+  {
+   "source_id": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_SECONDAMENDMENT.txt",
+   "amends": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT.txt",
+   "effective": "2016-03-01",
+   "operations": [
+    {
+     "kind": "add",
+     "target": "A",
+     "section": "section:7388b6aa5e75-add-ce757d4f83a0-0",
+     "located": true
+    },
+    {
+     "kind": "modify",
+     "target": "",
+     "section": null,
+     "located": false
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_Amendment.txt",
+   "amends": "cuad/NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_New.txt",
+   "effective": "1999-01-01",
+   "operations": [
+    {
+     "kind": "add",
+     "target": "1",
+     "section": "section:1006b39387bf-add-9d79103ee11c-0",
+     "located": true
+    },
+    {
+     "kind": "replace",
+     "target": "3.1",
+     "section": "section:1006b39387bf-amd-section-3-1",
+     "located": true
+    },
+    {
+     "kind": "replace",
+     "target": "14.1",
+     "section": "section:1006b39387bf-amd-section-14-1",
+     "located": true
+    },
+    {
+     "kind": "replace",
+     "target": "14.2",
+     "section": "section:1006b39387bf-39",
+     "located": true
+    },
+    {
+     "kind": "modify",
+     "target": "2.1",
+     "section": "section:1006b39387bf-amd-section-2-1",
+     "located": true
+    },
+    {
+     "kind": "add",
+     "target": "13.1",
+     "section": "section:1006b39387bf-add-9d79103ee11c-5",
+     "located": true
+    },
+    {
+     "kind": "modify",
+     "target": "15.2",
+     "section": "section:1006b39387bf-43",
+     "located": true
+    },
+    {
+     "kind": "add",
+     "target": "15.11",
+     "section": "section:1006b39387bf-add-9d79103ee11c-7",
+     "located": false
+    },
+    {
+     "kind": "modify",
+     "target": "",
+     "section": null,
+     "located": false
+    }
+   ],
+   "warnings": [
+    "relation_superseded"
+   ]
+  }
+ ],
+ "per_document": [
+  {
+   "source_id": "contractnli/AGProjects-NDA.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 2,
+   "relations": 1,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Evelozcity%20OESA%20NDA.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 9,
+   "relations": 8,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/ExcelerateStandardNDAFormat.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 6,
+   "relations": 5,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/FNHA-2019RFP-02-NDA-form.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 6,
+   "relations": 5,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Grindrod%20SA%20Confidentiality%20and%20Non-Disclosure%20Undertaking.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 6,
+   "relations": 5,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/HNBA-2017-18-Confidentiality-Agreement.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 7,
+   "relations": 9,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/IBC-PMS-NDA-agreement.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 25,
+   "relations": 54,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/IPTK-CO-MutualNon-DisclosureAgreement.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 9,
+   "relations": 15,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Kenway-NDA-Form-Blank.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 25,
+   "relations": 49,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/Mutual-Non-Disclosure-Agreement-Inventor-Product-Development-Experts-Inc..txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 5,
+   "relations": 4,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/NDA-Seeed.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 15,
+   "relations": 21,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/NDA_ResConnect.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 5,
+   "relations": 4,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/SE_NDCA_and_PRE-QUAL_PACKAGE_March-2016.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 14,
+   "relations": 20,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/VELCO%20NDA%20rev0%20Dec%2014%202015.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 9,
+   "relations": 21,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/ceii-and-nda.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 8,
+   "relations": 15,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/khronos-mutual-nda.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 18,
+   "relations": 33,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/nda_form_motorola.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 3,
+   "relations": 2,
+   "warnings": []
+  },
+  {
+   "source_id": "contractnli/sample-nrel-bilateral-nda-template.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 18,
+   "relations": 44,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/ALCOSTORESINC_12_14_2005-EX-10.26-AGENCY AGREEMENT.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 16,
+   "relations": 37,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/ArcGroupInc_20171211_8-K_EX-10.1_10976103_EX-10.1_Sponsorship Agreement.txt",
+   "amendment": false,
+   "dated": "2017-11-27",
+   "entities": 19,
+   "relations": 18,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 64,
+   "relations": 135,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT.txt",
+   "amendment": false,
+   "dated": "2018-04-18",
+   "entities": 111,
+   "relations": 349,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/CANOPETROLEUM,INC_12_13_2007-EX-10.1-Sponsorship Agreement.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 6,
+   "relations": 5,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/DUOSTECHNOLOGIESGROUP,INC_04_21_2009-EX-10.1-STRATEGIC ALLIANCE AGREEMENT.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 21,
+   "relations": 20,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/DYNAMEXINC_06_06_1996-EX-10.4-TRANSPORTATION SERVICES AGREEMENT.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 54,
+   "relations": 118,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/DeltathreeInc_19991102_S-1A_EX-10.19_6227850_EX-10.19_Co-Branding Agreement_ Service Agreement.txt",
+   "amendment": false,
+   "dated": "1999-10-01",
+   "entities": 35,
+   "relations": 80,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT.txt",
+   "amendment": false,
+   "dated": "2004-01-01",
+   "entities": 10,
+   "relations": 20,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/FLOTEKINDUSTRIESINCCN_05_09_2019-EX-10.1-SUPPLY AGREEMENT.txt",
+   "amendment": false,
+   "dated": "2019-02-28",
+   "entities": 22,
+   "relations": 55,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement4.txt",
+   "amendment": false,
+   "dated": "2007-02-19",
+   "entities": 8,
+   "relations": 7,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/HOLIDAYRVSUPERSTORESINC_04_15_2002-EX-10.13-ENDORSEMENT AGREEMENT.txt",
+   "amendment": false,
+   "dated": "2002-03-20",
+   "entities": 12,
+   "relations": 24,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/HPILHOLDING_01_07_2015-EX-99.1-COOPERATION AGREEMENT.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 7,
+   "relations": 6,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/HealthcareIntegratedTechnologiesInc_20190812_8-K_EX-10.1_11776966_EX-10.1_Reseller Agreement.txt",
+   "amendment": false,
+   "dated": "2019-07-31",
+   "entities": 23,
+   "relations": 22,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/IGENEBIOTECHNOLOGYINC_05_13_2003-EX-1-JOINT VENTURE AGREEMENT.txt",
+   "amendment": false,
+   "dated": "2003-03-18",
+   "entities": 80,
+   "relations": 218,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/KINGPHARMACEUTICALSINC_08_09_2006-EX-10.1-PROMOTION AGREEMENT.txt",
+   "amendment": false,
+   "dated": "2006-06-27",
+   "entities": 240,
+   "relations": 905,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/Loop Industries, Inc. - Marketing Agreement.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 51,
+   "relations": 87,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/MJBIOTECH,INC_12_06_2018-EX-99.01-JOINT VENTURE AGREEMENT.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 15,
+   "relations": 14,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_New.txt",
+   "amendment": false,
+   "dated": "1996-01-01",
+   "entities": 71,
+   "relations": 284,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/ON2TECHNOLOGIES,INC_11_17_2006-EX-10.3-SUPPORT AND MAINTENANCE AGREEMENT.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 47,
+   "relations": 108,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/PREMIERBIOMEDICALINC_05_14_2020-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 8,
+   "relations": 7,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/PapaJohnsInternationalInc_20190617_8-K_EX-10.1_11707365_EX-10.1_Endorsement Agreement.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 44,
+   "relations": 121,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/PcquoteComInc_19990721_S-1A_EX-10.11_6377149_EX-10.11_Co-Branding Agreement1.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 19,
+   "relations": 30,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/PenntexMidstreamPartnersLp_20150416_S-1A_EX-10.4_9042833_EX-10.4_Transportation Agreement.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 74,
+   "relations": 237,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/RgcResourcesInc_20151216_8-K_EX-10.3_9372751_EX-10.3_Franchise Agreement.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 12,
+   "relations": 21,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT.txt",
+   "amendment": false,
+   "dated": "2015-08-26",
+   "entities": 80,
+   "relations": 160,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/THERAVANCEBIOPHARMA,INC_05_08_2020-EX-10.2-SERVICE AGREEMENT.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 18,
+   "relations": 28,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/UnionDentalHoldingsInc_20050204_8-KA_EX-10_3345577_EX-10_Affiliate Agreement.txt",
+   "amendment": false,
+   "dated": "2004-10-15",
+   "entities": 12,
+   "relations": 21,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/VEONEER,INC_02_21_2020-EX-10.11-JOINT VENTURE AGREEMENT.txt",
+   "amendment": false,
+   "dated": "2019-10-30",
+   "entities": 29,
+   "relations": 43,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT.txt",
+   "amendment": false,
+   "dated": "1998-09-23",
+   "entities": 37,
+   "relations": 110,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/WESTERN COPPER - NON-COMPETITION AGREEMENT.txt",
+   "amendment": false,
+   "dated": "2006-02-23",
+   "entities": 8,
+   "relations": 7,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Adamas_Pharmaceuticals_Supernus_Pharmaceuticals.txt",
+   "amendment": false,
+   "dated": "2021-10-10",
+   "entities": 313,
+   "relations": 1421,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Bank of Commerce Holdings_Columbia Banking System, Inc..txt",
+   "amendment": false,
+   "dated": "2021-06-23",
+   "entities": 165,
+   "relations": 737,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Community Bankers Trust Corporation_United Bankshares, Inc..txt",
+   "amendment": false,
+   "dated": "2021-06-02",
+   "entities": 168,
+   "relations": 436,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/DSP_Group_Synaptics_Incorporated.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 324,
+   "relations": 1401,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Eidos Therapeutics, Inc._BridgeBio Pharma, Inc..txt",
+   "amendment": false,
+   "dated": "2020-10-05",
+   "entities": 224,
+   "relations": 1242,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Extended Stay America, Inc._Investment Group.pdf||Extended Stay America, Inc._Investment Group Amendment No. 1.txt",
+   "amendment": false,
+   "dated": "2021-03-14",
+   "entities": 193,
+   "relations": 770,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/FLIR Systems, Inc._Teledyne Technologies Incorporated.txt",
+   "amendment": false,
+   "dated": "2021-01-04",
+   "entities": 256,
+   "relations": 1269,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/HighPoint Resources Corporation_Bonanza Creek Energy, Inc..pdf||HighPoint Resources Corporation_Bonanza Creek Energy, Inc. Amendment No. 1.txt",
+   "amendment": false,
+   "dated": "2020-11-09",
+   "entities": 471,
+   "relations": 2435,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Inovalon_Holdings_Management_Led_Buyout.txt",
+   "amendment": false,
+   "dated": "2021-08-19",
+   "entities": 254,
+   "relations": 1292,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Kentucky_Bancshares_Stock_Yards_Bancorp.txt",
+   "amendment": false,
+   "dated": "2021-01-27",
+   "entities": 286,
+   "relations": 1244,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Lonestar_Resources_US_Inc_Penn_Virginia_Corporation.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 300,
+   "relations": 1691,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Medallia_Inc_Thoma_Bravo_L_P.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 174,
+   "relations": 680,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/PNM Resources, Inc._Avangrid, Inc..txt",
+   "amendment": false,
+   "dated": "2020-10-20",
+   "entities": 247,
+   "relations": 1107,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/QAD Inc._Thoma Bravo, L.P..txt",
+   "amendment": false,
+   "dated": "2021-06-27",
+   "entities": 255,
+   "relations": 1170,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/Select_Bancorp_Inc_First_Bancorp.txt",
+   "amendment": false,
+   "dated": "2021-06-01",
+   "entities": 144,
+   "relations": 471,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/TIFFANY_&_CO._LVMH_MO\u00cbT_HENNESSY-LOUIS_VUITTON.txt",
+   "amendment": false,
+   "dated": "2020-10-28",
+   "entities": 210,
+   "relations": 1077,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/VEREIT_Realty_Income_Corporation.pdf||VEREIT_Realty_Income_Corporation Amendment No.1.txt",
+   "amendment": false,
+   "dated": "2021-04-29",
+   "entities": 229,
+   "relations": 1019,
+   "warnings": []
+  },
+  {
+   "source_id": "maud/WPX Energy, Inc._Devon Energy Corporation.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 501,
+   "relations": 2996,
+   "warnings": []
+  },
+  {
+   "source_id": "privacy_qa/23andMe.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 4,
+   "relations": 3,
+   "warnings": []
+  },
+  {
+   "source_id": "privacy_qa/Fiverr.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 1,
+   "relations": 0,
+   "warnings": []
+  },
+  {
+   "source_id": "privacy_qa/Groupon.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 1,
+   "relations": 0,
+   "warnings": []
+  },
+  {
+   "source_id": "privacy_qa/Keep.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 1,
+   "relations": 0,
+   "warnings": []
+  },
+  {
+   "source_id": "privacy_qa/TickTick: To Do List with Reminder, Day Planner.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 1,
+   "relations": 0,
+   "warnings": []
+  },
+  {
+   "source_id": "privacy_qa/Viber Messenger.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 1,
+   "relations": 0,
+   "warnings": []
+  },
+  {
+   "source_id": "privacy_qa/Wordscapes.txt",
+   "amendment": false,
+   "dated": null,
+   "entities": 18,
+   "relations": 17,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT.txt",
+   "amendment": true,
+   "dated": "2009-03-30",
+   "entities": 3,
+   "relations": 2,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_SECONDAMENDMENT.txt",
+   "amendment": true,
+   "dated": "2016-03-01",
+   "entities": 4,
+   "relations": 3,
+   "warnings": []
+  },
+  {
+   "source_id": "cuad/NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_Amendment.txt",
+   "amendment": true,
+   "dated": "1999-01-01",
+   "entities": 28,
+   "relations": 64,
+   "warnings": []
+  }
+ ],
+ "readiness": null,
+ "catalog": {
+  "namespace": "clausegraph-app-catalog",
+  "entities": 847,
+  "relations": 770,
+  "seconds": 24.1,
+  "warnings": []
+ }
+}

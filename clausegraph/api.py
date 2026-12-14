@@ -34,8 +34,9 @@ STATE: dict = {}
 async def lifespan(_: FastAPI):
     logging.getLogger("selfgraph").setLevel(logging.ERROR)
     g = library.open_library(qa.NAMESPACE, embeddings=False)
-    async with g:
-        STATE["g"] = g
+    catalog = library.open_library(qa.NAMESPACE + "-catalog", embeddings=False)
+    async with g, catalog:
+        STATE["g"], STATE["catalog"] = g, catalog
         await qa.index(g)
         yield
     STATE.clear()
@@ -68,7 +69,7 @@ class AskIn(BaseModel):
 
 @app.post("/ask")
 async def ask(body: AskIn) -> dict:
-    return await qa.ask(body.question, as_of=_date(body.as_of), g=STATE["g"])
+    return await qa.ask(body.question, as_of=_date(body.as_of), g=STATE["g"], catalog=STATE["catalog"])
 
 
 @app.get("/clause/{entity_id:path}")
