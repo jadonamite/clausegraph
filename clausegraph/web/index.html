@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClauseGraph</title>
+<style>
+  :root {
+    --paper: #f7f4ee; --sheet: #fffdf9; --ink: #1d1b18; --muted: #6d675e; --rule: #e2dcd1;
+    --accent: #7a2430; --accent-soft: #f3e4e2; --ok: #2f5d46; --ok-soft: #e3eee7;
+    --serif: "Iowan Old Style", "Charter", "Source Serif Pro", Georgia, serif;
+    --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); }
+  header { display: flex; align-items: baseline; gap: 18px; padding: 22px 40px 0; }
+  header h1 { font: 600 22px/1 var(--serif); margin: 0; letter-spacing: .01em; }
+  header span { color: var(--muted); font-size: 13px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 40px 80px; }
+
+  form { display: grid; grid-template-columns: 1fr 170px auto; gap: 10px; align-items: end; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; letter-spacing: .03em; }
+  textarea, input { width: 100%; font: 16px/1.45 var(--serif); color: var(--ink); background: var(--sheet);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px; }
+  textarea { resize: vertical; min-height: 52px; }
+  textarea:focus, input:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+  button { font: 500 14px var(--sans); background: var(--ink); color: var(--sheet); border: 0; border-radius: 3px;
+    padding: 12px 20px; cursor: pointer; height: 46px; }
+  button:disabled { opacity: .45; cursor: wait; }
+  .examples { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  .examples a { color: var(--muted); text-decoration: underline dotted; cursor: pointer; }
+
+  #status { margin: 26px 0 0; color: var(--muted); font-size: 13px; min-height: 20px; }
+  .answer { margin-top: 8px; padding: 22px 26px; background: var(--sheet); border-left: 3px solid var(--ink);
+    font: 18px/1.6 var(--serif); }
+  .answer.refused { border-left-color: var(--accent); }
+  .answer sup { font: 600 11px var(--sans); color: var(--accent); cursor: pointer; padding: 0 1px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .meta b { color: var(--ink); font-weight: 500; }
+  .pill { display: inline-block; font: 500 11px var(--sans); padding: 1px 7px; border-radius: 10px; letter-spacing: .02em; }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.bad { background: var(--accent-soft); color: var(--accent); }
+
+  .cards { margin-top: 34px; }
+  .card { display: grid; grid-template-columns: 210px 1fr; gap: 0 28px; padding: 22px 0; border-top: 1px solid var(--rule); }
+  .card:target, .card.flash { background: linear-gradient(90deg, transparent, #fff8 30%, transparent); }
+  .rail { font-size: 12.5px; color: var(--muted); }
+  .rail .n { font: 600 26px/1 var(--serif); color: var(--ink); }
+  .rail .sec { margin-top: 8px; color: var(--ink); font-weight: 500; font-size: 13.5px; }
+  .rail .contract { margin-top: 4px; }
+  .status { margin-top: 10px; }
+  .status.amended, .status.added { color: var(--accent); }
+  .timeline { list-style: none; margin: 10px 0 0; padding: 0 0 0 10px; border-left: 1px solid var(--rule); }
+  .timeline li { position: relative; padding: 2px 0 4px 8px; font-variant-numeric: tabular-nums; }
+  .timeline li::before { content: ""; position: absolute; left: -14px; top: 9px; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--paper); border: 1px solid var(--muted); }
+  .timeline li.live::before { background: var(--accent); border-color: var(--accent); }
+  .timeline li.live { color: var(--ink); }
+  .clause { font: 16px/1.65 var(--serif); white-space: pre-wrap; margin: 0; max-height: 360px; overflow: auto; }
+  .note { margin-top: 10px; padding: 8px 12px; background: var(--accent-soft); font: 14px/1.5 var(--serif); }
+  .note b { font: 600 11px var(--sans); color: var(--accent); display: block; letter-spacing: .03em; }
+  .path { margin-top: 12px; font: 11.5px/1.5 var(--mono); color: var(--muted); word-break: break-word; }
+  .path i { color: var(--accent); font-style: normal; }
+  .links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .links button { height: auto; padding: 3px 9px; font-size: 12px; background: transparent; color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 12px; }
+  .links button.ref { border-style: dashed; }
+  .links button:hover { border-color: var(--ink); }
+
+  aside { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 92vw); background: var(--sheet);
+    border-left: 1px solid var(--rule); box-shadow: -18px 0 40px #0000000d; padding: 26px 30px; overflow: auto;
+    transform: translateX(100%); transition: transform .18s ease; }
+  aside.open { transform: none; }
+  aside h2 { font: 600 19px/1.3 var(--serif); margin: 0 30px 4px 0; }
+  aside .x { position: absolute; top: 16px; right: 18px; background: none; color: var(--muted); height: auto; padding: 4px 8px; font-size: 20px; }
+  aside pre.mermaid-src { font: 11px/1.4 var(--mono); color: var(--muted); white-space: pre-wrap; }
+  @media (prefers-reduced-motion: reduce) { aside { transition: none; } }
+  @media (max-width: 760px) {
+    header, main { padding-left: 18px; padding-right: 18px; }
+    form { grid-template-columns: 1fr; }
+    .card { grid-template-columns: 1fr; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<header><h1>ClauseGraph</h1><span id="lib">contract library</span></header>
+<main>
+  <form id="f">
+    <div><label for="q">Question</label>
+      <textarea id="q" rows="2" placeholder="Under the NEON distributor agreement, when does the term end?"></textarea></div>
+    <div><label for="d">As of (optional)</label><input id="d" type="date"></div>
+    <button id="go" type="submit">Ask</button>
+  </form>
+  <div class="examples" id="ex"></div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="out"></div>
+</main>
+<aside id="drawer" aria-label="Clause detail"><button class="x" onclick="closeDrawer()" aria-label="Close">×</button><div id="dbody"></div></aside>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const EXAMPLES = [
+  ["Under the NEON distributor agreement, when does the term end?", ""],
+  ["Under the NEON distributor agreement, when does the term end?", "1997-06-01"],
+  ["What does Federated's services agreement say about administration and risk management?", "2005-06-01"],
+  ["Which contracts restrict assignment after a change of control?", ""],
+  ["What does the Acme rocket fuel agreement say about lunar royalties?", ""],
+];
+$("#ex").innerHTML = "Try: " + EXAMPLES.map((e, i) => `<a data-i="${i}">${esc(e[0])}${e[1] ? " (as of " + e[1] + ")" : ""}</a>`).join("");
+$("#ex").onclick = (ev) => { const i = ev.target.dataset.i; if (i === undefined) return;
+  $("#q").value = EXAMPLES[i][0]; $("#d").value = EXAMPLES[i][1]; run(); };
+fetch("/health").then((r) => r.json()).then((h) => $("#lib").textContent =
+  `${h.contracts} contracts, ${h.amendments} amendments`).catch(() => {});
+
+let asOf = null;
+$("#f").onsubmit = (e) => { e.preventDefault(); run(); };
+$("#q").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(); } };
+
+async function run() {
+  const question = $("#q").value.trim();
+  if (!question) return;
+  asOf = $("#d").value || null;
+  $("#go").disabled = true; $("#out").innerHTML = "";
+  $("#status").textContent = "Reading the library…";
+  const t = Date.now();
+  try {
+    const r = await fetch("/ask", {method: "POST", headers: {"content-type": "application/json"},
+                                   body: JSON.stringify({question, as_of: asOf})});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail ? JSON.stringify(j.detail) : r.statusText);
+    render(j);
+    $("#status").textContent = `${((Date.now() - t) / 1000).toFixed(1)} s`;
+  } catch (err) { $("#status").textContent = "Failed: " + err.message; }
+  $("#go").disabled = false;
+}
+
+function cite(text) {
+  return esc(text).replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (_, ns) =>
+    ns.split(",").map((n) => `<sup onclick="jump(${n.trim()})">[${n.trim()}]</sup>`).join(""));
+}
+function jump(n) { const el = document.getElementById("card-" + n); if (!el) return;
+  el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200); }
+
+function render(j) {
+  const when = j.as_of ? `as of <b>${esc(j.as_of)}</b>` : "<b>in force today</b>";
+  if (j.refused) {
+    const terms = (j.answerable?.terms || []).map((t) => `${esc(t.term)}: ${esc(t.status)}`).join(" · ");
+    $("#out").innerHTML = `<div class="answer refused">${esc(j.answer)}</div>
+      <div class="meta"><span><span class="pill bad">refused</span></span><span>check_answerable: <b>${esc(j.answerable?.verdict || "")}</b></span>
+      <span>${terms}</span></div>`;
+    return;
+  }
+  const c = j.citations || {};
+  const cit = c.ok ? `<span class="pill ok">every sentence cited and supported</span>`
+                   : `<span class="pill bad">citation check: ${(c.unsupported || []).length + (c.uncited || []).length} issue(s)</span>`;
+  $("#out").innerHTML = `<div class="answer">${cite(j.answer)}</div>
+    <div class="meta"><span>${cit}</span><span>Wording ${when}</span>
+      <span>Route: <b>${esc((j.route || []).join(" → ") || "all contracts")}</b></span>
+      <span>check_answerable: <b>${esc(j.answerable?.verdict)}</b></span></div>
+    <div class="cards">${j.cards.map(card).join("")}</div>`;
+}
+
+function timeline(vs) {
+  if (!vs || !vs.length) return "";
+  const live = (v) => !v.replaced || (asOf && v.replaced > asOf && (!v.effective || v.effective <= asOf));
+  return `<ul class="timeline">${vs.map((v) => `<li class="${live(v) && (!asOf || !v.effective || v.effective <= asOf) ? "live" : ""}">
+    ${esc(v.effective || "?")} · ${v.kind === "original" ? "original" : esc(v.amendment || v.kind)}
+    ${v.replaced ? `<br><small>replaced ${esc(v.replaced)}</small>` : ""}</li>`).join("")}</ul>`;
+}
+
+function card(c) {
+  const status = {amended: "Amended wording in force", added: "Added by amendment",
+                  "original (later amended)": "Original wording (amended later)"}[c.status] || "";
+  const path = c.path.map((p) => /^[A-Z_]+$/.test(p) ? `<i>-[${p}]→</i>` : esc(p)).join(" ");
+  const defs = c.links.defined_terms.map((d) => `<button onclick="openClause('${esc(d.id)}')" title="${esc(d.text.slice(0, 200))}">${esc(d.name)}</button>`);
+  const refs = c.links.refers_to.map((d) => `<button class="ref" onclick="openClause('${esc(d.id)}')">§ ${esc(d.name)}</button>`);
+  return `<article class="card" id="card-${c.n}">
+    <div class="rail"><div class="n">${c.n}</div>
+      <div class="sec">${c.section_id ? `<a href="#" onclick="openClause('${esc(c.section_id)}');return false" style="color:inherit">${esc(c.section)}</a>` : esc(c.section)}</div>
+      <div class="contract">${esc(c.contract)}${c.dated ? `, ${esc(c.dated)}` : ""}</div>
+      ${status ? `<div class="status ${c.status.split(" ")[0]}">${status}</div>` : ""}
+      ${timeline(c.versions)}</div>
+    <div><pre class="clause">${esc(c.text)}</pre>
+      ${c.amendment_notes.map((n) => `<div class="note"><b>AMENDMENT, EFFECTIVE ${esc(n.effective)}</b>${esc(n.text)}</div>`).join("")}
+      ${defs.length || refs.length ? `<div class="links">${defs.join("")}${refs.join("")}</div>` : ""}
+      <div class="path">${path} · <span title="${esc(c.source_id)}">chars ${c.start}–${c.end}</span></div></div>
+  </article>`;
+}
+
+async function openClause(id) {
+  $("#drawer").classList.add("open"); $("#dbody").innerHTML = "<p>Loading…</p>";
+  const r = await fetch(`/clause/${encodeURIComponent(id)}${asOf ? "?as_of=" + asOf : ""}`);
+  const c = await r.json();
+  if (!r.ok) { $("#dbody").textContent = c.detail || "Not found"; return; }
+  const links = c.links ? `<div class="links">${c.links.defined_terms.map((d) => `<button onclick="openClause('${esc(d.id)}')">${esc(d.name)}</button>`).join("")}
+    ${c.links.refers_to.map((d) => `<button class="ref" onclick="openClause('${esc(d.id)}')">§ ${esc(d.name)}</button>`).join("")}</div>` : "";
+  $("#dbody").innerHTML = `<h2>${esc(c.name)}</h2><div class="meta" style="margin:0 0 14px">${esc(c.type)} · ${esc(c.contract || "")}
+      ${c.status !== "original" ? ` · <span class="pill bad">${esc(c.status)}</span>` : ""}</div>
+    <pre class="clause" style="max-height:none">${esc(c.text)}</pre>${links}
+    ${c.versions && c.versions.length ? `<h3 style="font:600 13px var(--sans);margin:22px 0 6px">Versions</h3>` +
+      c.versions.map((v) => `<div class="note" style="background:${v.replaced ? "var(--paper)" : "var(--accent-soft)"}">
+        <b>${esc(v.relation === "AMENDED_BY" ? "AMENDMENT NOTE" : v.kind.toUpperCase())} · ${esc(v.effective || "")}${v.replaced ? " · replaced " + esc(v.replaced) : ""}</b>
+        ${esc(v.text.slice(0, 1500))}</div>`).join("") : ""}
+    <h3 style="font:600 13px var(--sans);margin:22px 0 6px">Graph around it</h3>
+    <div id="mm"></div><pre class="mermaid-src">${esc(c.mermaid)}</pre>`;
+  renderMermaid(c.mermaid);
+}
+function closeDrawer() { $("#drawer").classList.remove("open"); }
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+let mermaidLoad;
+async function renderMermaid(src) {
+  try {
+    mermaidLoad ||= import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")
+      .then((m) => { m.default.initialize({startOnLoad: false, theme: "neutral"}); return m.default; });
+    const mermaid = await mermaidLoad;
+    const {svg} = await mermaid.render("g" + Date.now(), src);
+    $("#mm").innerHTML = svg; document.querySelector(".mermaid-src").style.display = "none";
+  } catch { /* offline: the flowchart text stays visible */ }
+}
+</script>
+</body>
+</html>
