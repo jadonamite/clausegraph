@@ -518,7 +518,7 @@ async def ask(question: str, *, as_of: str | None = None, namespace: str = NAMES
         return refusal(question, "no clause matched.", rep, plan=p.__dict__, as_of=as_of,
                        seconds=round(time.perf_counter() - t0, 2))
     evidence = [{"n": c["n"], "kind": "clause", "id": c["section_id"] or f"{c['source_id']}:{c['start']}",
-                 "text": c["text"] + "\n" + "\n".join(x["text"] for x in c["amendment_notes"])} for c in cs]
+                 "text": f"{c['contract']} | {c['section']}\n" + c["text"] + "\n" + "\n".join(x["text"] for x in c["amendment_notes"])} for c in cs]
     model = None
     if use_llm:
         ctx = "\n\n".join(
@@ -527,8 +527,13 @@ async def ask(question: str, *, as_of: str | None = None, namespace: str = NAMES
             f"{c['text'][:2500]}" + "".join(f"\n  Amendment note ({x['effective']}): {x['text']}" for x in c['amendment_notes'])
             for c in cs)
         when = f"Answer as of {as_of}." if as_of else "Answer as the contracts stand today."
-        text, model = await nim.chat(ANSWER_SYSTEM, f"{when}\nQuestion: {question}\n\nClauses:\n{ctx}", max_tokens=900)
-        text = re.sub(r"(?s)<think>.*?</think>", "", text).strip()
+        try:
+            text, model = await nim.chat(ANSWER_SYSTEM, f"{when}\nQuestion: {question}\n\nClauses:\n{ctx}", max_tokens=900)
+            text = re.sub(r"(?s)<think>.*?</think>", "", text).strip()
+        except RuntimeError:
+            # The answer model is rate limited or down: still return the clauses, quoted, with a note.
+            text = ("The answer model is busy; the clauses below answer the question. "
+                    + " ".join(f"{' '.join(c['text'].split())[:300]} [{c['n']}]" for c in cs[:3]))
     else:
         text = " ".join(f"{' '.join(c['text'].split())[:300]} [{c['n']}]" for c in cs[:3])
     cit = check_citations(text, evidence)

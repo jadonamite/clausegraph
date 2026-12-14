@@ -1,6 +1,6 @@
 # ClauseGraph handoff, 14 December 2026 (product build)
 
-Prove It closes **Tue Dec 15, 04:30 Lagos**. Nothing is pushed or deployed.
+Prove It closes **Tue Dec 15, 04:30 Lagos**. Pushed to GitHub Dec 15.
 
 ## What works (checked with curl on the test library)
 - `POST /ask` → plan (NIM `nemotron-3-ultra`, thinking off) → `check_answerable` on the library catalog →
@@ -15,18 +15,28 @@ Prove It closes **Tue Dec 15, 04:30 Lagos**. Nothing is pushed or deployed.
   target (15.11) becomes an add. Verified after three ingests of the families.
 - **Refusals**: "Acme rocket fuel ... lunar royalties" and "Halvorsen Realty lease" are refused plainly.
 - `GET /clause/{id}`, `/versions/{id}`, `/contracts`, `/health`, and the page at `/`.
+- Web app: Next.js static export in `frontend/` (Sahel stack, blue palette), served by FastAPI from
+  `frontend/out`. Build: `cd frontend && pnpm install && pnpm build`.
+- Citations: evidence text now carries "contract | section" so `check_citations` accepts answers that
+  name the contract (fixed the Federated failure). If NIM rate-limits the answer call, `/ask` still
+  returns the cards with a quoted fallback answer instead of a 500.
+- Checked Dec 15 00:55 on the live API: Federated (citations ok), NEON today (2004, amended),
+  NEON as_of 1997-06-01 (original two-year term), and the Acme lunar lease refusal.
 - Typical latency 15–30 s (two NIM chat calls + check_answerable ~5 s).
 
 ## Results so far
-NIM vector baseline (RCTS 500, `nemotron-3.5-embed-8b`, top 64), `results/<split>/nim_vector.json`:
+Test split, 776 LegalBench-RAG queries, same NIM embeddings (`nemotron-3.5-embed-8b`, RCTS 500) for both.
+Recall / precision, %.
 
-| split | 2,000 chars | 8,000 chars | k=64 |
-|---|---|---|---|
-| test (776 q) | 26.5 / 8.3 | 49.2 / 4.1 | 67.3 / 2.0 |
-| dev (180 q)  | 16.4 / 4.2 | 32.6 / 2.3 | 49.8 / 1.2 |
+| method | k=1 | k=8 | k=64 | 2,000 chars | 8,000 chars |
+|---|---|---|---|---|---|
+| plain vector search (global cosine) | 9.6 / 13.0 | 32.5 / 6.5 | 67.3 / 2.0 | 26.5 / 8.3 | 49.2 / 4.1 |
+| **ClauseGraph** (graph route + cosine/lexical in the routed contract) | **18.2 / 22.0** | **49.5 / 9.9** | **81.3 / 2.7** | **44.2 / 12.2** | **64.6 / 5.0** |
 
-Recall / precision, %. Zero vectors: test 4,531 of 34,180 chunks (4,519 blank, 12 NIM content-screen rejections).
-ClauseGraph retrieval and the refusal set have **not been run yet**.
+Routing put 660 of 776 queries on the right contract (85%). p50 retrieval latency 1.95 s.
+Files: `results/test/nim_vector.json`, `results/test/nim_cg_lex1.json`, log `workbench/bench_cg.log`.
+Dev (180 q, vector only): 16.4 / 4.2 at 2,000 chars, 49.8 / 1.2 at k=64.
+Zero vectors: test 4,531 of 34,180 chunks (4,519 blank, 12 NIM content-screen rejections).
 
 ## Infra (read this before restarting anything)
 - HydraDB store is now `.hydradb/app-store2` (set in `.hydradb/compose.env`). It holds `clausegraph-app`
@@ -47,14 +57,13 @@ sg docker -c 'docker compose --env-file .hydradb/compose.env up -d'
 ```
 
 ## What's left, in order
-1. ClauseGraph benchmark on test (reads only, cached vectors, ~20 min):
-   `.venv/bin/python bench/run_nim.py --split test --method clausegraph --w-lex 1.0` (also `--w-lex 0`).
+1. ClauseGraph benchmark on test: done (above). Not yet run: `--w-lex 0` ablation.
    Dev tuning needs `clausegraph-dev-app` complete: re-ingest dev into a fresh store
    (`mkdir .hydradb/app-store3{,-cache}`, point compose.env at it, ingest test+families+dev in one run).
-2. Refusal set: `.venv/bin/python bench/run_refusal.py --split test --sample 100`.
+2. Refusal set: `.venv/bin/python bench/run_refusal.py --split test --sample 100` → `results/test/refusal.json` (was running Dec 15; it shares the NIM rate limit with the app, so run it when nobody is using the app).
 3. README results table, then ask Jadon before push/deploy.
 
-Known weak spots: parser misses some "Section X.Y" headings (NEON Articles 13–15), so some cards
+Known weak spots: one NEON as_of run came back from other contracts (routing/plan not deterministic; a retry was correct); parser misses some "Section X.Y" headings (NEON Articles 13–15), so some cards
 carry a neighbouring section's name; card ranking for library-wide questions is cosine+lexical only.
 
 ---
