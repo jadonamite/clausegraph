@@ -459,6 +459,17 @@ async def gate(question: str, p: Plan, catalog: SelfGraph, as_of: str | None) ->
     return None, rep
 
 
+async def _names_routed(g: SelfGraph, contract: str) -> bool:
+    """The graph routes the contract phrase to an agreement whose opening text holds every distinctive word of it."""
+    r = await route(g, contract)
+    if not r.source_id:
+        return False
+    head = read(r.source_id)[:4000].lower()
+    generic = {"agreement", "contract", "services", "service", "between", "under"}
+    words = [w for w in terms(contract.replace("'s", "")) if w not in generic and len(w) > 3]
+    return bool(words) and all(w in head for w in words)
+
+
 def refusal(question: str, reason: str, report: dict | None = None, **extra) -> dict:
     return {"question": question, "refused": True, "answer": f"No contract in the library covers this: {reason}",
             "reason": reason, "answerable": report, "cards": [], **extra}
@@ -475,6 +486,8 @@ async def ask(question: str, *, as_of: str | None = None, namespace: str = NAMES
     p = await plan(question) if use_llm else heuristic_plan(question)
     as_of = as_of or p.as_of
     reason, rep = await gate(question, p, catalog, as_of)
+    if reason and reason.startswith("no contract or party") and await _names_routed(g, p.contract):
+        reason = None   # named only in the document's own text (e.g. a title page without party names)
     if reason:
         return refusal(question, reason, rep, plan=p.__dict__, as_of=as_of, seconds=round(time.perf_counter() - t0, 2))
     ret = await retrieve(g, question, as_of=as_of, contract=p.contract)
