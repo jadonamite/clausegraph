@@ -1,0 +1,26 @@
+/* Clause reading, on the app system. */
+.cg-answer { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink); }
+.cg-cite { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin: 0 2px; padding: 0 6px; border: 0; border-radius: 999px; background: var(--accent-3); color: var(--accent-ink); font: inherit; font-size: 12px; font-weight: 700; vertical-align: 2px; cursor: pointer; }
+.cg-cite:hover { background: var(--accent); color: var(--accent-fg); }
+.cg-n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--card); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cg-row-main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.cg-row-main > span { min-width: 0; }
+.cg-row-main b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cg-badge { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--card); color: var(--ink-2); }
+.cg-badge.is-amended { background: var(--accent); color: var(--accent-fg); }
+.cg-badge.is-later { background: var(--accent-3); color: var(--accent-ink); }
+.cg-text { margin: 0; padding: 16px; border-radius: 16px; background: var(--card-raised); border: 1px solid var(--hairline); color: var(--ink); font-size: 15px; line-height: 1.65; white-space: pre-wrap; max-height: 40dvh; overflow-y: auto; }
+.cg-note { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--accent-3); color: var(--ink); font-size: 14px; }
+.cg-note b { display: block; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-ink); }
+.cg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cg-chip { min-height: 36px; padding: 0 12px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--card-raised); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.cg-chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+.cg-chip.is-ref { border-style: dashed; }
+.cg-time { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid var(--hairline); display: grid; gap: 8px; }
+.cg-time li { position: relative; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.cg-time li::before { content: ''; position: absolute; left: -22px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink-3); }
+.cg-time li.is-live { color: var(--ink); font-weight: 600; }
+.cg-time li.is-live::before { background: var(--accent); border-color: var(--accent); }
+.cg-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 13px; color: var(--ink-2); }
+.cg-sheet-h { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+.cg-examples .ap-row { font-size: 14px; }

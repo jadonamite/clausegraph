@@ -1,0 +1,59 @@
+/* Pill button. Override these per project; defaults are neutral ink and blue. */
+:root {
+  --pill-bg: #1d1c1a;
+  --pill-fg: #ffffff;
+  --pill-accent: #1391e2;
+  --pill-accent-fg: #ffffff;
+  --pill-chip-bg: var(--pill-accent);
+  --pill-chip-fg: var(--pill-accent-fg);
+  --pill-glow: rgb(19 145 226 / 0.5);
+  --pill-line: rgb(0 0 0 / 0.14);
+  --pill-font: inherit;
+  /* A long, gentle ease-out with no overshoot, so the chip glides instead of jumping. */
+  --pill-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pill {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  height: 44px; padding: 4px 50px 4px 20px;
+  background: var(--pill-bg); color: var(--pill-fg);
+  border: 1px solid transparent; border-radius: 9999px;
+  font-family: var(--pill-font); font-size: 15px; font-weight: 500; line-height: 1;
+  text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none; overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: padding 650ms var(--pill-ease), background-color 450ms ease, color 450ms ease,
+    border-color 450ms ease, box-shadow 450ms ease, transform 160ms ease;
+}
+.pill-text { position: relative; z-index: 1; }
+.pill-chip {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%) rotate(0deg);
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9999px;
+  background: var(--pill-chip-bg); color: var(--pill-chip-fg);
+  transition: right 650ms var(--pill-ease), transform 650ms var(--pill-ease), background-color 450ms ease, color 450ms ease;
+}
+.pill:hover:not(:disabled), .pill:focus-visible {
+  padding: 4px 20px 4px 50px; background: var(--pill-accent); color: var(--pill-accent-fg);
+  box-shadow: 0 0 24px -2px var(--pill-glow), 0 4px 12px -2px var(--pill-glow);
+}
+.pill:hover:not(:disabled) .pill-chip, .pill:focus-visible .pill-chip {
+  right: calc(100% - 38px); transform: translateY(-50%) rotate(45deg);
+  background: var(--pill-accent-fg); color: var(--pill-accent);
+}
+.pill:active:not(:disabled) { transform: scale(0.98); }
+.pill:disabled { opacity: 0.45; cursor: not-allowed; }
+.pill:focus-visible { outline: 3px solid var(--pill-accent); outline-offset: 3px; }
+
+/* Plain pill, no chip: even padding, only the fill changes on hover. */
+.pill-bare, .pill-bare:hover:not(:disabled), .pill-bare:focus-visible { padding: 4px 20px; }
+
+.pill-ghost { background: transparent; color: var(--pill-bg); border-color: var(--pill-line); }
+
+/* Frosted glass: for buttons over photos and film. */
+.pill-glass {
+  background: rgb(255 255 255 / 0.12); color: var(--pill-fg); border-color: rgb(255 255 255 / 0.22);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill, .pill-chip { transition-duration: 0ms; }
+}

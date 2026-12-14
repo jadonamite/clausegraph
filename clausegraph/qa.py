@@ -381,6 +381,25 @@ def _snap(text: str, lo: int, hi: int, start: int, end: int, width: int) -> tupl
     return start, end
 
 
+_HEADING = re.compile(r"(?m)^[ \t]*(?:(?:Section|SECTION|Article|ARTICLE)[ \t]+)?(\d+(?:\.\d+)*)\.?[ \t]+([A-Z][A-Za-z][A-Za-z ,&/'-]{2,60}?)\s*(?:\.|$)")
+
+
+def _label(ent, source: str, start: int, status: str, sec_start) -> str:
+    """The card's name: the last heading in the text at or before the card, when it sits inside the parsed
+    section (the parser misses some "Section 14.1 TERM." headings, so a parsed section can run past them)."""
+    name = ent.name if ent is not None else None
+    if status in ("amended", "added"):
+        return name or "(added provision)"
+    lo = int(sec_start) if sec_start is not None else max(0, start - 3000)
+    text = read(source)
+    last = None
+    for m in _HEADING.finditer(text, lo, min(len(text), start + 80)):
+        last = m
+    if last and (name is None or not name.startswith(last.group(1))):
+        return f"{last.group(1)} {last.group(2).strip()}" if not (name or "").startswith(last.group(1)) else name
+    return name or "(passage outside a parsed section)"
+
+
 async def card(g: SelfGraph, base: Doc, section_id: str | None, c: Candidate, *, as_of: str | None, n: int,
                route: Route | None, width: int, secs: dict) -> dict:
     ent = secs.get(section_id) if section_id else None
@@ -421,7 +440,7 @@ async def card(g: SelfGraph, base: Doc, section_id: str | None, c: Candidate, *,
     notes = [v for v in history if v["relation"] == "AMENDED_BY" and _in_force(v["effective"], as_of)]
     return {
         "n": n, "contract": base.name, "agreement_id": base.agreement_id, "dated": base.dated,
-        "section_id": section_id, "section": ent.name if ent is not None else "(passage outside a parsed section)",
+        "section_id": section_id, "section": _label(ent, source, start, status, p.get("start")),
         "status": status, "source_id": source, "start": start, "end": end, "text": text.strip(),
         "versions": [{k: v[k] for k in ("wording_id", "name", "kind", "amendment", "effective", "replaced")}
                      for v in history if v["relation"] == "HAS_WORDING"],

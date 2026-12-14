@@ -21,12 +21,14 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, field_validator
 from selfgraph import neighbors_mermaid
 
 from . import library, qa
 
 WEB = Path(__file__).resolve().parent / "web"
+OUT = Path(__file__).resolve().parents[1] / "frontend" / "out"
 STATE: dict = {}
 
 
@@ -128,6 +130,10 @@ async def health() -> dict:
             "amendments": sum(d.amendment for d in docs.values())}
 
 
-@app.get("/")
-async def page() -> FileResponse:
-    return FileResponse(WEB / "index.html")
+# The web app: frontend/ (Next.js, static export) built into frontend/out; without a build, the plain page.
+if (OUT / "index.html").exists():
+    app.mount("/", StaticFiles(directory=OUT, html=True), name="web")
+else:
+    @app.get("/")
+    async def page() -> FileResponse:
+        return FileResponse(WEB / "index.html")
