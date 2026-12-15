@@ -39,6 +39,7 @@ Dev (180 q, vector only): 16.4 / 4.2 at 2,000 chars, 49.8 / 1.2 at k=64.
 Zero vectors: test 4,531 of 34,180 chunks (4,519 blank, 12 NIM content-screen rejections).
 
 ## Hosting (Dec 15, 02:15 WAT)
+- **LIVE: https://jadonamite--clausegraph-web.us-east.modal.run** (verified Dec 15 02:25: health, page, Federated, NEON as_of 1997, Acme refusal).
 - Modal app `clausegraph` (account jadonamite): `deploy/modal/modal_app.py`, secret `clausegraph-nim`
   holds NVIDIA_API_KEY. Deploy: `deploy/hf/bundle.sh` (stages ../clausegraph-space: store, corpus,
   slim vector cache), then `modal deploy deploy/modal/modal_app.py`. First deploy was started from the

@@ -12,7 +12,9 @@ from pathlib import Path
 
 import modal
 
-ROOT = Path(__file__).resolve().parents[2]
+# Inside the container this file sits at /root/modal_app.py; the paths are only read when deploying.
+_here = Path(__file__).resolve()
+ROOT = _here.parents[2] if len(_here.parents) > 2 else Path("/")
 STAGE = Path(os.environ.get("CLAUSEGRAPH_STAGE", ROOT.parent / "clausegraph-space"))
 
 image = (
