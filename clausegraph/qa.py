@@ -489,9 +489,40 @@ async def _names_routed(g: SelfGraph, contract: str) -> bool:
     return bool(words) and all(w in head for w in words)
 
 
+async def screen(question: str, p: Plan, g: SelfGraph, catalog: SelfGraph, as_of: str | None) -> tuple[str | None, dict]:
+    """The app's refusal decision before retrieval: the catalog gate, then accept a contract named only in
+    its own text (e.g. a title page without party names) when the graph routes to it."""
+    reason, rep = await gate(question, p, catalog, as_of)
+    if reason and reason.startswith("no contract or party") and await _names_routed(g, p.contract):
+        reason = None
+    return reason, rep
+
+
 def refusal(question: str, reason: str, report: dict | None = None, **extra) -> dict:
     return {"question": question, "refused": True, "answer": f"No contract in the library covers this: {reason}",
             "reason": reason, "answerable": report, "cards": [], **extra}
+
+
+def _quote(text: str, limit: int = 300) -> str:
+    """A verbatim opening of a clause, cut at a sentence or clause boundary so each quote stands alone."""
+    t = " ".join(text.split())
+    if len(t) <= limit:
+        return t.rstrip(".")
+    cut = t[:limit]
+    i = max(cut.rfind(". "), cut.rfind("; "))
+    return (cut[:i] if i > 80 else cut[: cut.rfind(" ")]).rstrip(".;,")
+
+
+def _head(c: dict) -> str:
+    """A card's header for the model and the citation check: contract, its date in words, section."""
+    when = ""
+    if c.get("dated"):
+        try:
+            d = date.fromisoformat(c["dated"][:10])
+            when = f" (dated {d.strftime('%B')} {d.day}, {d.year})"
+        except ValueError:
+            pass
+    return f"{c['contract']}{when} | {c['section']}"
 
 
 async def ask(question: str, *, as_of: str | None = None, namespace: str = NAMESPACE, k: int = 5,
@@ -504,9 +535,7 @@ async def ask(question: str, *, as_of: str | None = None, namespace: str = NAMES
             return await ask(question, as_of=as_of, namespace=namespace, k=k, g=g2, catalog=c2, use_llm=use_llm)
     p = await plan(question) if use_llm else heuristic_plan(question)
     as_of = as_of or p.as_of
-    reason, rep = await gate(question, p, catalog, as_of)
-    if reason and reason.startswith("no contract or party") and await _names_routed(g, p.contract):
-        reason = None   # named only in the document's own text (e.g. a title page without party names)
+    reason, rep = await screen(question, p, g, catalog, as_of)
     if reason:
         return refusal(question, reason, rep, plan=p.__dict__, as_of=as_of, seconds=round(time.perf_counter() - t0, 2))
     ret = await retrieve(g, question, as_of=as_of, contract=p.contract)
@@ -518,11 +547,11 @@ async def ask(question: str, *, as_of: str | None = None, namespace: str = NAMES
         return refusal(question, "no clause matched.", rep, plan=p.__dict__, as_of=as_of,
                        seconds=round(time.perf_counter() - t0, 2))
     evidence = [{"n": c["n"], "kind": "clause", "id": c["section_id"] or f"{c['source_id']}:{c['start']}",
-                 "text": f"{c['contract']} | {c['section']}\n" + c["text"] + "\n" + "\n".join(x["text"] for x in c["amendment_notes"])} for c in cs]
+                 "text": f"{_head(c)}\n" + c["text"] + "\n" + "\n".join(x["text"] for x in c["amendment_notes"])} for c in cs]
     model = None
     if use_llm:
         ctx = "\n\n".join(
-            f"[{c['n']}] {c['contract']} | {c['section']} | "
+            f"[{c['n']}] {_head(c)} | "
             f"{'AMENDED WORDING in force' if c['status'] in ('amended', 'added') else 'wording: ' + c['status']}\n"
             f"{c['text'][:2500]}" + "".join(f"\n  Amendment note ({x['effective']}): {x['text']}" for x in c['amendment_notes'])
             for c in cs)
@@ -533,13 +562,15 @@ async def ask(question: str, *, as_of: str | None = None, namespace: str = NAMES
         except RuntimeError:
             # The answer model is rate limited or down: still return the clauses, quoted, with a note.
             text = ("The answer model is busy; the clauses below answer the question. "
-                    + " ".join(f"{' '.join(c['text'].split())[:300]} [{c['n']}]" for c in cs[:3]))
+                    + " ".join(f"{_quote(c['text'])} [{c['n']}]." for c in cs[:3]))
     else:
-        text = " ".join(f"{' '.join(c['text'].split())[:300]} [{c['n']}]" for c in cs[:3])
-    cit = check_citations(text, evidence)
+        text = " ".join(f"{_quote(c['text'])} [{c['n']}]." for c in cs[:3])
+    # A quoted answer is the clauses' own text; a per-sentence check would only flag the quotes' full stops.
+    citations = (check_citations(text, evidence).model_dump(mode="json") if model else
+                 {"ok": None, "quoted": True, "unknown": [], "uncited": [], "unsupported": []})
     return {"question": question, "refused": False, "answer": text, "as_of": as_of, "plan": p.__dict__,
             "answerable": rep, "routed": ret.routed, "route": ret.route.path, "cards": cs,
-            "citations": cit.model_dump(mode="json"), "model": model,
+            "citations": citations, "model": model,
             "seconds": round(time.perf_counter() - t0, 2)}
 
 

@@ -14,7 +14,7 @@ export type Term = { term: string; status: string };
 export type AskResult = {
   question: string; refused: boolean; answer: string; reason?: string; as_of?: string | null;
   answerable?: { verdict: string; terms: Term[] }; route?: string[]; cards: Card[];
-  citations?: { ok: boolean }; seconds?: number;
+  citations?: { ok: boolean | null; quoted?: boolean }; seconds?: number;
 };
 export type ClauseDetail = {
   id: string; type: string; name: string; contract: string | null; status: string; text: string;

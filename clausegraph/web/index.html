@@ -154,7 +154,8 @@ function render(j) {
     return;
   }
   const c = j.citations || {};
-  const cit = c.ok ? `<span class="pill ok">every sentence cited and supported</span>`
+  const cit = c.quoted ? `<span class="pill">quoted from the clauses</span>`
+            : c.ok ? `<span class="pill ok">every sentence cited and supported</span>`
                    : `<span class="pill bad">citation check: ${(c.unsupported || []).length + (c.uncited || []).length} issue(s)</span>`;
   $("#out").innerHTML = `<div class="answer">${cite(j.answer)}</div>
     <div class="meta"><span>${cit}</span><span>Wording ${when}</span>

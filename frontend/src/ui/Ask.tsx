@@ -111,7 +111,9 @@ export function Ask() {
       <>
         <div className="ap-head">
           <p className="ap-eyebrow">{result.as_of ? `Wording as of ${result.as_of}` : 'Wording in force today'}</p>
-          <span className={`ap-call ${ok ? 'is-pay' : 'is-stop'}`}>{ok ? 'Every sentence cited' : 'Citation check failed'}</span>
+          {result.citations?.quoted
+            ? <span className="ap-call is-renegotiate">Quoted from the clauses</span>
+            : <span className={`ap-call ${ok ? 'is-pay' : 'is-stop'}`}>{ok ? 'Every sentence cited' : 'Citation check failed'}</span>}
         </div>
         <p className="cg-answer">{cite(result.answer, (n) => setCard(result.cards.find((c) => c.n === n) ?? null))}</p>
         <div className="ap-group">

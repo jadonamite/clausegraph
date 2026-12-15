@@ -41,11 +41,12 @@ async def run(split: str, n: int) -> dict:
     items = [(kind, q) for kind in ("unknown_contract", "unknown_topic", "off_topic") for q in neg[kind]]
     items += [(f"real:{t['dataset']}", t["query"]) for t in sample(split, n)]
     rows = []
-    async with library.open_library(NAMESPACES[split] + "-catalog", embeddings=False) as cat:
+    async with library.open_library(NAMESPACES[split], embeddings=False) as g, \
+            library.open_library(NAMESPACES[split] + "-catalog", embeddings=False) as cat:
         for i, (kind, q) in enumerate(items, 1):
             t0 = time.perf_counter()
             p = await qa.plan(q)
-            reason, rep = await qa.gate(q, p, cat, p.as_of)
+            reason, rep = await qa.screen(q, p, g, cat, p.as_of)
             rows.append({"kind": kind, "question": q, "refused": reason is not None, "reason": reason,
                          "verdict": rep["verdict"], "plan": p.__dict__, "seconds": round(time.perf_counter() - t0, 2)})
             if i % 20 == 0:
@@ -56,12 +57,16 @@ async def run(split: str, n: int) -> dict:
         groups["should_refuse" if not r["kind"].startswith("real:") else "real (should answer)"].append(r["refused"])
     summary = {k: {"questions": len(v), "refused": sum(v), "rate": round(100 * sum(v) / len(v), 1)}
                for k, v in sorted(groups.items())}
-    out = {"split": split, "summary": summary, "rows": rows}
+    # A plan without a model fell back to the heuristic (NIM failed or rate limited): such a run is not
+    # a measurement of the app, so the count is reported beside the rates.
+    fallback = sum(r["plan"]["model"] is None for r in rows)
+    out = {"split": split, "summary": summary, "plan_fallbacks": fallback, "rows": rows}
     dest = ROOT / f"results/{split}/refusal.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=1, default=str))
     for k, v in summary.items():
         print(f"{k:28s} {v['refused']:3d}/{v['questions']:3d} refused  ({v['rate']}%)")
+    print(f"plans that fell back to the heuristic: {fallback}/{len(rows)}")
     return out
 
 
