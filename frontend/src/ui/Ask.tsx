@@ -5,6 +5,9 @@ import { Sheet } from './app/Sheet';
 import { PillButton } from './kit/PillButton';
 import type { AskResult, Card, ClauseDetail, Link, Version } from './types';
 
+// Empty when FastAPI serves the page itself; the API's origin when the page is hosted elsewhere.
+const API = process.env.NEXT_PUBLIC_CLAUSEGRAPH_API ?? '';
+
 const EXAMPLES: { q: string; asOf?: string }[] = [
   { q: 'Under the NEON distributor agreement, when does the term end?', asOf: '1997-06-01' },
   { q: 'Under the NEON distributor agreement, when does the term end?' },
@@ -32,7 +35,7 @@ export function Ask() {
   const timers = useRef<number[]>([]);
 
   useEffect(() => {
-    fetch('/health').then((r) => r.json()).then((h) => setLibrary(`${h.contracts} contracts, ${h.amendments} amendments in the library.`)).catch(() => {});
+    fetch(`${API}/health`).then((r) => r.json()).then((h) => setLibrary(`${h.contracts} contracts, ${h.amendments} amendments in the library.`)).catch(() => {});
   }, []);
 
   const home = () => { setView('ask'); setResult(null); setError(''); };
@@ -43,7 +46,7 @@ export function Ask() {
     let t = 0;
     timers.current = STEP_MS.map((ms, i) => window.setTimeout(() => setNow(i + 1), (t += ms)));
     try {
-      const r = await fetch('/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: q.trim(), as_of: d || null }) });
+      const r = await fetch(`${API}/ask`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: q.trim(), as_of: d || null }) });
       const j = await r.json();
       if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : 'The question could not be read.');
       setResult(j); setView('answer');
@@ -56,7 +59,7 @@ export function Ask() {
 
   async function openClause(id: string) {
     setDetail(null);
-    const r = await fetch(`/clause/${encodeURIComponent(id)}${result?.as_of ? `?as_of=${result.as_of}` : ''}`);
+    const r = await fetch(`${API}/clause/${encodeURIComponent(id)}${result?.as_of ? `?as_of=${result.as_of}` : ''}`);
     if (r.ok) setDetail(await r.json());
   }
 

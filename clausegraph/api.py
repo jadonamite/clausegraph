@@ -15,11 +15,13 @@ GET  /                                                       the web page
 from __future__ import annotations
 
 import logging
+import os
 from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, field_validator
@@ -45,6 +47,9 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="ClauseGraph", lifespan=lifespan)
+# The web app may be hosted on another origin (CLAUSEGRAPH_ORIGINS, comma separated) and call this API.
+if origins := [o.strip() for o in os.environ.get("CLAUSEGRAPH_ORIGINS", "").split(",") if o.strip()]:
+    app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["content-type"])
 
 
 def _date(v: str | None) -> str | None:

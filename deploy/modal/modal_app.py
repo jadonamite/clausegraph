@@ -27,7 +27,8 @@ image = (
         "GRAPH_ADVERTISED_BOLT_ADDR": "127.0.0.1:7687", "GRAPH_BOLT_NODE_ADDRESSES": "node-0=127.0.0.1:7687",
         "GRAPH_AUTH_TOKEN_FILE": "/app/.hydradb/auth-token", "GRAPH_ALLOW_PLAINTEXT": "true",
         "GRAPH_USAGE_REPORT_ENABLED": "false", "CLOUD_PROVIDER": "local", "LOCAL_PATH": "/data",
-        "RUST_MIN_STACK": "33554432", "RUST_LOG": "warn", "HYDRADB_URI": "bolt://127.0.0.1:7687",
+        "RUST_MIN_STACK": "33554432",
+        "CLAUSEGRAPH_ORIGINS": "https://clausegraph.namite.xyz", "RUST_LOG": "warn", "HYDRADB_URI": "bolt://127.0.0.1:7687",
     })
     .run_commands(
         "mkdir -p /app/.hydradb /var/cache/slatedb /tmp/graph",
