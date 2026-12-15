@@ -38,6 +38,15 @@ Files: `results/test/nim_vector.json`, `results/test/nim_cg_lex1.json`, log `wor
 Dev (180 q, vector only): 16.4 / 4.2 at 2,000 chars, 49.8 / 1.2 at k=64.
 Zero vectors: test 4,531 of 34,180 chunks (4,519 blank, 12 NIM content-screen rejections).
 
+## Hosting (Dec 15, 02:15 WAT)
+- Modal app `clausegraph` (account jadonamite): `deploy/modal/modal_app.py`, secret `clausegraph-nim`
+  holds NVIDIA_API_KEY. Deploy: `deploy/hf/bundle.sh` (stages ../clausegraph-space: store, corpus,
+  slim vector cache), then `modal deploy deploy/modal/modal_app.py`. First deploy was started from the
+  Dell at 02:12 and may not have finished before the battery ran out: check `modal app list` and the
+  app's URL; if it is missing, re-run the deploy.
+- Hugging Face Docker Spaces need PRO now (402 on create); `deploy/hf/` stays for that route.
+- Quick tunnel (temporary): `cloudflared tunnel --url http://localhost:8765` while the Dell serves.
+
 ## Infra (read this before restarting anything)
 - HydraDB store is now `.hydradb/app-store2` (set in `.hydradb/compose.env`). It holds `clausegraph-app`
   (72 test contracts + 5 family docs), `clausegraph-app-catalog`, and a **partial** `clausegraph-dev-app`

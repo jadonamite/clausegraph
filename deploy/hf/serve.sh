@@ -1,6 +1,7 @@
 #!/bin/sh
 # Start HydraDB, wait until it is ready, then serve the API. If either exits, the container exits.
 set -e
+cd "$(dirname "$0")"
 /usr/local/bin/graph-node &
 db=$!
 i=0
