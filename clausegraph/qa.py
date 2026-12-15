@@ -476,7 +476,8 @@ async def card(g: SelfGraph, base: Doc, section_id: str | None, c: Candidate, *,
 ANSWER_SYSTEM = """You answer a lawyer's question using ONLY the numbered contract clauses given.
 Rules:
 - Every sentence ends with the clause number(s) it relies on, like [1] or [1, 3].
-- Quote names, numbers, dates and durations exactly as the clause states them.
+- Quote names, numbers, dates and durations exactly as the clause states them, in the clause's own capitalisation.
+- A sentence about what the clauses do not say also ends with the numbers of the clauses it refers to.
 - If a clause is marked as amended wording, it is the wording in force; say so when it matters.
 - Use only the clauses that bear on the question; never mention the others.
 - When the question asks which contracts do something, name each contract that does, one sentence each.
@@ -537,6 +538,13 @@ def refusal(question: str, reason: str, report: dict | None = None, **extra) -> 
             "reason": reason, "answerable": report, "cards": [], **extra}
 
 
+def _checkable(text: str) -> str:
+    """Evidence for the citation check. Some corpus text lost the space between words ("participatingBusiness
+    Partners"); a copy with those words split apart is appended, so the words can be found. Nothing is removed."""
+    split = re.sub(r"([a-z])([A-Z])", r"\1 \2", text)
+    return text if split == text else text + "\n" + split
+
+
 def _quote(text: str, limit: int = 300) -> str:
     """A verbatim opening of a clause, cut at a sentence or clause boundary so each quote stands alone."""
     t = " ".join(text.split())
@@ -581,7 +589,8 @@ async def ask(question: str, *, as_of: str | None = None, namespace: str = NAMES
         return refusal(question, "no clause matched.", rep, plan=p.__dict__, as_of=as_of,
                        seconds=round(time.perf_counter() - t0, 2))
     evidence = [{"n": c["n"], "kind": "clause", "id": c["section_id"] or f"{c['source_id']}:{c['start']}",
-                 "text": f"{_head(c)}\n" + c["text"] + "\n" + "\n".join(x["text"] for x in c["amendment_notes"])} for c in cs]
+                 "text": _checkable(f"{_head(c)}\n" + c["text"] + "\n" + "\n".join(x["text"] for x in c["amendment_notes"]))}
+                for c in cs]
     model = None
     if use_llm:
         ctx = "\n\n".join(
