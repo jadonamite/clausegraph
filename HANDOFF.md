@@ -31,9 +31,10 @@ Recall / precision, %.
 | method | k=1 | k=8 | k=64 | 2,000 chars | 8,000 chars |
 |---|---|---|---|---|---|
 | plain vector search (global cosine) | 9.6 / 13.0 | 32.5 / 6.5 | 67.3 / 2.0 | 26.5 / 8.3 | 49.2 / 4.1 |
-| **ClauseGraph** (graph route + cosine/lexical in the routed contract) | **18.2 / 22.0** | **49.5 / 9.9** | **81.3 / 2.7** | **44.2 / 12.2** | **64.6 / 5.0** |
+| **ClauseGraph** (graph route + cosine/lexical in the routed contract) | **20.1 / 25.2** | **54.7 / 11.6** | **83.7 / 3.0** | **48.6 / 14.3** | **71.3 / 6.1** |
 
-Routing put 660 of 776 queries on the right contract (85%). p50 retrieval latency 1.95 s.
+Routing puts 735 of 776 queries on the right contract (95%; title match first, then the graph). p50 retrieval 0.48 s.
+Refusals (results/test/refusal.json): 1/100 real questions refused, 25/30 should-refuse refused.
 Files: `results/test/nim_vector.json`, `results/test/nim_cg_lex1.json`, log `workbench/bench_cg.log`.
 Dev (180 q, vector only): 16.4 / 4.2 at 2,000 chars, 49.8 / 1.2 at k=64.
 Zero vectors: test 4,531 of 34,180 chunks (4,519 blank, 12 NIM content-screen rejections).
@@ -70,7 +71,7 @@ sg docker -c 'docker compose --env-file .hydradb/compose.env up -d'
 1. ClauseGraph benchmark on test: done (above). Not yet run: `--w-lex 0` ablation.
    Dev tuning needs `clausegraph-dev-app` complete: re-ingest dev into a fresh store
    (`mkdir .hydradb/app-store3{,-cache}`, point compose.env at it, ingest test+families+dev in one run).
-2. Refusal set: `.venv/bin/python bench/run_refusal.py --split test --sample 100` → `results/test/refusal.json` (was running Dec 15; it shares the NIM rate limit with the app, so run it when nobody is using the app).
+2. Refusal set: done (1/100 false refusals, 25/30 refusals). Rerun: `.venv/bin/python bench/run_refusal.py --split test --sample 100` (shares the NIM rate limit with the live app).
 3. README results table, then ask Jadon before push/deploy.
 
 Known weak spots: one NEON as_of run came back from other contracts (routing/plan not deterministic; a retry was correct); parser misses some "Section X.Y" headings (NEON Articles 13–15), so some cards

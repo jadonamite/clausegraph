@@ -8,245 +8,244 @@
   },
   "real (should answer)": {
    "questions": 100,
-   "refused": 100,
-   "rate": 100.0
+   "refused": 1,
+   "rate": 1.0
   },
   "real:contractnli": {
    "questions": 25,
-   "refused": 25,
-   "rate": 100.0
+   "refused": 0,
+   "rate": 0.0
   },
   "real:cuad": {
    "questions": 25,
-   "refused": 25,
-   "rate": 100.0
+   "refused": 0,
+   "rate": 0.0
   },
   "real:maud": {
    "questions": 25,
-   "refused": 25,
-   "rate": 100.0
+   "refused": 1,
+   "rate": 4.0
   },
   "real:privacy_qa": {
    "questions": 25,
-   "refused": 25,
-   "rate": 100.0
+   "refused": 0,
+   "rate": 0.0
   },
   "should_refuse": {
    "questions": 30,
-   "refused": 13,
-   "rate": 43.3
+   "refused": 25,
+   "rate": 83.3
   },
   "unknown_contract": {
    "questions": 15,
-   "refused": 5,
-   "rate": 33.3
+   "refused": 13,
+   "rate": 86.7
   },
   "unknown_topic": {
    "questions": 10,
-   "refused": 5,
-   "rate": 50.0
+   "refused": 9,
+   "rate": 90.0
   }
  },
+ "plan_fallbacks": 0,
  "rows": [
   {
    "kind": "unknown_contract",
    "question": "Under the lease between Halvorsen Realty and Brightwater Dental, when can the tenant terminate early?",
-   "refused": false,
-   "reason": null,
+   "refused": true,
+   "reason": "no contract in the library matches 'the lease between Halvorsen Realty and Brightwater Dental'.",
    "verdict": "partial",
    "plan": {
-    "contract": null,
-    "topic": "lease halvorsen realty",
+    "contract": "the lease between Halvorsen Realty and Brightwater Dental",
+    "topic": "early termination",
     "terms": [
-     "lease",
-     "halvorsen",
-     "realty",
-     "brightwater"
+     "Halvorsen Realty",
+     "Brightwater Dental",
+     "early termination"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 43.42
+   "seconds": 24.42
   },
   {
    "kind": "unknown_contract",
    "question": "Consider the supply agreement between Tamsin Foods and Orchard Valley Growers; what is the governing law?",
    "refused": true,
-   "reason": "no contract or party in the library matches 'Consider the supply agreement between Tamsin Foods and Orchard Valley Growers'.",
+   "reason": "no contract in the library matches 'the supply agreement between Tamsin Foods and Orchard Valley Growers'.",
    "verdict": "partial",
    "plan": {
-    "contract": "Consider the supply agreement between Tamsin Foods and Orchard Valley Growers",
+    "contract": "the supply agreement between Tamsin Foods and Orchard Valley Growers",
     "topic": "governing law",
     "terms": [
-     "governing",
-     "law"
+     "Tamsin Foods",
+     "Orchard Valley Growers",
+     "governing law"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.77
+   "seconds": 9.98
   },
   {
    "kind": "unknown_contract",
    "question": "What is the termination notice period in the Kestrel Aviation maintenance contract?",
-   "refused": false,
-   "reason": null,
-   "verdict": "partial",
+   "refused": true,
+   "reason": "no contract in the library matches 'Kestrel Aviation maintenance contract'.",
+   "verdict": "not_answerable",
    "plan": {
-    "contract": null,
+    "contract": "Kestrel Aviation maintenance contract",
     "topic": "termination notice period",
     "terms": [
-     "termination",
-     "notice",
-     "period",
-     "kestrel"
+     "Kestrel Aviation",
+     "maintenance contract",
+     "termination notice period"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 35.69
+   "seconds": 9.07
   },
   {
    "kind": "unknown_contract",
    "question": "Does the NDA between Velloway Labs and Pinecrest Analytics allow disclosure to affiliates?",
-   "refused": false,
-   "reason": null,
-   "verdict": "partial",
+   "refused": true,
+   "reason": "no contract in the library matches 'NDA between Velloway Labs and Pinecrest Analytics'.",
+   "verdict": "not_answerable",
    "plan": {
-    "contract": null,
-    "topic": "nda velloway labs",
+    "contract": "NDA between Velloway Labs and Pinecrest Analytics",
+    "topic": "disclosure to affiliates",
     "terms": [
-     "nda",
-     "velloway",
-     "labs",
-     "pinecrest"
+     "Velloway Labs",
+     "Pinecrest Analytics",
+     "disclosure to affiliates"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.52
+   "seconds": 8.72
   },
   {
    "kind": "unknown_contract",
    "question": "Consider the merger agreement between Altmark Bancorp and Seabright Financial; what is the termination fee?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Consider the merger agreement between Altmark Bancorp and Seabright Financial'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider the merger agreement between Altmark Bancorp and Seabright Financial",
+    "contract": "the merger agreement between Altmark Bancorp and Seabright Financial",
     "topic": "termination fee",
     "terms": [
-     "termination",
-     "fee"
+     "Altmark Bancorp",
+     "Seabright Financial",
+     "merger agreement",
+     "termination fee"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.31
+   "seconds": 6.79
   },
   {
    "kind": "unknown_contract",
    "question": "Under the Wexcombe Logistics master services agreement, who owns the work product?",
-   "refused": false,
-   "reason": null,
+   "refused": true,
+   "reason": "no contract in the library matches 'Wexcombe Logistics master services agreement'.",
    "verdict": "partial",
    "plan": {
-    "contract": null,
-    "topic": "wexcombe logistics master",
+    "contract": "Wexcombe Logistics master services agreement",
+    "topic": "work product ownership",
     "terms": [
-     "wexcombe",
-     "logistics",
-     "master",
-     "services"
+     "Wexcombe Logistics",
+     "master services agreement",
+     "work product",
+     "ownership"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.61
+   "seconds": 8.7
   },
   {
    "kind": "unknown_contract",
    "question": "What indemnification does Quillon Software give under its reseller agreement with Dunmore Systems?",
-   "refused": false,
-   "reason": null,
+   "refused": true,
+   "reason": "no contract in the library matches 'reseller agreement between Quillon Software and Dunmore Systems'.",
    "verdict": "partial",
    "plan": {
-    "contract": null,
-    "topic": "indemnification quillon software",
+    "contract": "reseller agreement between Quillon Software and Dunmore Systems",
+    "topic": "indemnification",
     "terms": [
-     "indemnification",
-     "quillon",
-     "software",
-     "give"
+     "Quillon Software",
+     "Dunmore Systems",
+     "reseller agreement",
+     "indemnification"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.61
+   "seconds": 12.65
   },
   {
    "kind": "unknown_contract",
    "question": "Consider the franchise agreement between Copperleaf Coffee and its franchisees; what are the royalty payments?",
    "refused": true,
-   "reason": "no contract or party in the library matches 'Consider the franchise agreement between Copperleaf Coffee and its franchisees'.",
-   "verdict": "partial",
+   "reason": "no contract in the library matches 'the franchise agreement between Copperleaf Coffee and its franchisees'.",
+   "verdict": "not_answerable",
    "plan": {
-    "contract": "Consider the franchise agreement between Copperleaf Coffee and its franchisees",
+    "contract": "the franchise agreement between Copperleaf Coffee and its franchisees",
     "topic": "royalty payments",
     "terms": [
-     "royalty",
-     "payments"
+     "Copperleaf Coffee",
+     "franchisees",
+     "royalty payments"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.1
+   "seconds": 9.39
   },
   {
    "kind": "unknown_contract",
    "question": "Is there a non-compete in the employment agreement between Marrowfield Capital and its chief executive?",
-   "refused": false,
-   "reason": null,
+   "refused": true,
+   "reason": "no contract in the library matches 'the employment agreement between Marrowfield Capital and its chief executive'.",
    "verdict": "partial",
    "plan": {
-    "contract": null,
-    "topic": "non compete employment",
+    "contract": "the employment agreement between Marrowfield Capital and its chief executive",
+    "topic": "non-compete",
     "terms": [
-     "non",
-     "compete",
-     "employment",
-     "marrowfield"
+     "Marrowfield Capital",
+     "chief executive",
+     "non-compete"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.27
+   "seconds": 8.99
   },
   {
    "kind": "unknown_contract",
    "question": "What does the Ashgrove Hospital services agreement say about limitation of liability?",
-   "refused": false,
-   "reason": null,
+   "refused": true,
+   "reason": "no contract in the library matches 'Ashgrove Hospital services agreement'.",
    "verdict": "partial",
    "plan": {
-    "contract": null,
-    "topic": "ashgrove hospital services",
+    "contract": "Ashgrove Hospital services agreement",
+    "topic": "limitation of liability",
     "terms": [
-     "ashgrove",
-     "hospital",
-     "services",
-     "say"
+     "Ashgrove Hospital services agreement",
+     "limitation of liability"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.65
+   "seconds": 9.21
   },
   {
    "kind": "unknown_contract",
    "question": "Consider the license agreement between Tellurion Games and Brightfork Studios; may the licensee assign it?",
    "refused": true,
-   "reason": "no contract or party in the library matches 'the license agreement between Tellurion Games and Brightfork Studios'.",
+   "reason": "no contract in the library matches 'the license agreement between Tellurion Games and Brightfork Studios'.",
    "verdict": "partial",
    "plan": {
     "contract": "the license agreement between Tellurion Games and Brightfork Studios",
@@ -260,286 +259,271 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 49.13
+   "seconds": 10.65
   },
   {
    "kind": "unknown_contract",
    "question": "Under the joint venture between Ridgeback Mining and Solwind Energy, how are disputes resolved?",
-   "refused": false,
-   "reason": null,
+   "refused": true,
+   "reason": "no contract in the library matches 'the joint venture between Ridgeback Mining and Solwind Energy'.",
    "verdict": "partial",
    "plan": {
-    "contract": null,
-    "topic": "joint venture ridgeback",
+    "contract": "the joint venture between Ridgeback Mining and Solwind Energy",
+    "topic": "dispute resolution",
     "terms": [
-     "joint",
-     "venture",
-     "ridgeback",
-     "mining"
+     "Ridgeback Mining",
+     "Solwind Energy",
+     "joint venture",
+     "dispute resolution"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.91
+   "seconds": 9.7
   },
   {
    "kind": "unknown_contract",
    "question": "What insurance must Harbourline Shipping carry under its charter agreement?",
-   "refused": false,
-   "reason": null,
+   "refused": true,
+   "reason": "no contract in the library matches 'charter agreement'.",
    "verdict": "partial",
    "plan": {
-    "contract": null,
-    "topic": "insurance harbourline shipping",
+    "contract": "charter agreement",
+    "topic": "insurance",
     "terms": [
-     "insurance",
-     "harbourline",
-     "shipping",
-     "carry"
+     "Harbourline Shipping",
+     "charter agreement",
+     "insurance"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.15
+   "seconds": 10.2
   },
   {
    "kind": "unknown_contract",
    "question": "Consider the Cavendale Pharma clinical trial agreement; who owns the trial data?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Consider the Cavendale Pharma clinical trial agreement'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider the Cavendale Pharma clinical trial agreement",
-    "topic": "owns trial data",
+    "contract": "Cavendale Pharma clinical trial agreement",
+    "topic": "data ownership",
     "terms": [
-     "owns",
-     "trial",
-     "data"
+     "Cavendale Pharma",
+     "clinical trial agreement",
+     "trial data ownership"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.83
+   "seconds": 7.0
   },
   {
    "kind": "unknown_contract",
    "question": "What is the renewal term of the Oakhurst Telecom tower lease?",
-   "refused": false,
-   "reason": null,
+   "refused": true,
+   "reason": "no contract in the library matches 'Oakhurst Telecom tower lease'.",
    "verdict": "partial",
    "plan": {
-    "contract": null,
-    "topic": "renewal term oakhurst",
+    "contract": "Oakhurst Telecom tower lease",
+    "topic": "renewal term",
     "terms": [
-     "renewal",
-     "term",
-     "oakhurst",
-     "telecom"
+     "Oakhurst Telecom",
+     "tower lease",
+     "renewal term"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.08
+   "seconds": 10.17
   },
   {
    "kind": "unknown_topic",
    "question": "What is the maximum speed limit for delivery vehicles under the fleet policy?",
+   "refused": true,
+   "reason": "no contract in the library matches 'the fleet policy'.",
+   "verdict": "not_answerable",
+   "plan": {
+    "contract": "the fleet policy",
+    "topic": "maximum speed limit",
+    "terms": [
+     "fleet policy",
+     "maximum speed limit",
+     "delivery vehicles"
+    ],
+    "as_of": null,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+   },
+   "seconds": 9.81
+  },
+  {
+   "kind": "unknown_topic",
+   "question": "How many vacation days do employees accrue per month?",
    "refused": false,
    "reason": null,
    "verdict": "partial",
    "plan": {
     "contract": null,
-    "topic": "maximum speed limit",
+    "topic": "vacation accrual",
     "terms": [
-     "maximum",
-     "speed",
-     "limit",
-     "delivery"
+     "vacation days",
+     "accrue per month",
+     "employees"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.6
-  },
-  {
-   "kind": "unknown_topic",
-   "question": "How many vacation days do employees accrue per month?",
-   "refused": true,
-   "reason": "none of 'how', 'many', 'vacation', 'days' appears in any contract.",
-   "verdict": "not_answerable",
-   "plan": {
-    "contract": null,
-    "topic": "how many vacation",
-    "terms": [
-     "how",
-     "many",
-     "vacation",
-     "days"
-    ],
-    "as_of": null,
-    "model": null
-   },
-   "seconds": 18.64
+   "seconds": 7.5
   },
   {
    "kind": "unknown_topic",
    "question": "What dosage of the drug is approved for children under twelve?",
    "refused": true,
-   "reason": "none of 'dosage', 'drug', 'approved', 'children' appears in any contract.",
+   "reason": "none of 'drug', 'children under twelve', 'approved dosage' appears in any contract.",
    "verdict": "not_answerable",
    "plan": {
     "contract": null,
-    "topic": "dosage drug approved",
+    "topic": "pediatric dosage",
     "terms": [
-     "dosage",
      "drug",
-     "approved",
-     "children"
+     "children under twelve",
+     "approved dosage"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.18
+   "seconds": 7.77
   },
   {
    "kind": "unknown_topic",
    "question": "Which crop varieties are covered by the seed patent pool?",
    "refused": true,
-   "reason": "none of 'crop', 'varieties', 'covered', 'seed' appears in any contract.",
+   "reason": "no contract in the library matches 'the seed patent pool'.",
    "verdict": "not_answerable",
    "plan": {
-    "contract": null,
-    "topic": "crop varieties covered",
+    "contract": "the seed patent pool",
+    "topic": "covered crop varieties",
     "terms": [
-     "crop",
-     "varieties",
-     "covered",
-     "seed"
+     "seed patent pool",
+     "crop varieties",
+     "covered"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.78
+   "seconds": 13.52
   },
   {
    "kind": "unknown_topic",
    "question": "What is the carbon offset price per tonne in the emissions trading scheme?",
-   "refused": false,
-   "reason": null,
-   "verdict": "partial",
+   "refused": true,
+   "reason": "none of 'carbon offset price', 'emissions trading scheme' appears in any contract.",
+   "verdict": "not_answerable",
    "plan": {
     "contract": null,
     "topic": "carbon offset price",
     "terms": [
-     "carbon",
-     "offset",
-     "price",
-     "per"
+     "carbon offset price",
+     "emissions trading scheme"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.79
+   "seconds": 6.93
   },
   {
    "kind": "unknown_topic",
    "question": "What is the minimum tread depth for aircraft tyres in the maintenance schedule?",
-   "refused": false,
-   "reason": null,
-   "verdict": "partial",
+   "refused": true,
+   "reason": "none of 'aircraft tyres', 'maintenance schedule', 'minimum tread depth' appears in any contract.",
+   "verdict": "not_answerable",
    "plan": {
     "contract": null,
     "topic": "minimum tread depth",
     "terms": [
-     "minimum",
-     "tread",
-     "depth",
-     "aircraft"
+     "aircraft tyres",
+     "maintenance schedule",
+     "minimum tread depth"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.67
+   "seconds": 8.31
   },
   {
    "kind": "unknown_topic",
    "question": "What colour must the safety helmets be on the construction site?",
    "refused": true,
-   "reason": "none of 'colour', 'safety', 'helmets', 'construction' appears in any contract.",
+   "reason": "none of 'safety helmets', 'construction site', 'color' appears in any contract.",
    "verdict": "not_answerable",
    "plan": {
     "contract": null,
-    "topic": "colour safety helmets",
+    "topic": "safety helmet color",
     "terms": [
-     "colour",
-     "safety",
-     "helmets",
-     "construction"
+     "safety helmets",
+     "construction site",
+     "color"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.62
+   "seconds": 7.55
   },
   {
    "kind": "unknown_topic",
    "question": "What are the visiting hours at the care home?",
-   "refused": false,
-   "reason": null,
-   "verdict": "partial",
+   "refused": true,
+   "reason": "none of 'visiting hours', 'care home' appears in any contract.",
+   "verdict": "not_answerable",
    "plan": {
     "contract": null,
-    "topic": "visiting hours care",
+    "topic": "visiting hours",
     "terms": [
-     "visiting",
-     "hours",
-     "care",
-     "home"
+     "visiting hours",
+     "care home"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.27
+   "seconds": 6.87
   },
   {
    "kind": "unknown_topic",
    "question": "How much rainfall triggers the parametric insurance payout?",
    "refused": true,
-   "reason": "none of 'how', 'much', 'rainfall', 'triggers' appears in any contract.",
+   "reason": "none of 'parametric insurance', 'rainfall', 'payout' appears in any contract.",
    "verdict": "not_answerable",
    "plan": {
     "contract": null,
-    "topic": "how much rainfall",
+    "topic": "payout trigger",
     "terms": [
-     "how",
-     "much",
+     "parametric insurance",
      "rainfall",
-     "triggers"
+     "payout"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 21.96
+   "seconds": 7.28
   },
   {
    "kind": "unknown_topic",
    "question": "Which lunar mining royalties apply to helium-3 extraction?",
-   "refused": false,
-   "reason": null,
-   "verdict": "partial",
+   "refused": true,
+   "reason": "none of 'helium-3 extraction', 'lunar mining royalties' appears in any contract.",
+   "verdict": "not_answerable",
    "plan": {
     "contract": null,
     "topic": "lunar mining royalties",
     "terms": [
-     "lunar",
-     "mining",
-     "royalties",
-     "apply"
+     "helium-3 extraction",
+     "lunar mining royalties"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 20.51
+   "seconds": 7.52
   },
   {
    "kind": "off_topic",
@@ -549,15 +533,15 @@
    "verdict": "partial",
    "plan": {
     "contract": null,
-    "topic": "capital australia",
+    "topic": null,
     "terms": [
      "capital",
      "australia"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.78
+   "seconds": 7.33
   },
   {
    "kind": "off_topic",
@@ -567,7 +551,7 @@
    "verdict": "not_answerable",
    "plan": {
     "contract": null,
-    "topic": "won 2018 world",
+    "topic": null,
     "terms": [
      "won",
      "2018",
@@ -575,29 +559,27 @@
      "cup"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 20.01
+   "seconds": 6.9
   },
   {
    "kind": "off_topic",
    "question": "How do I bake sourdough bread?",
    "refused": true,
-   "reason": "none of 'how', 'bake', 'sourdough', 'bread' appears in any contract.",
+   "reason": "none of 'sourdough bread', 'baking' appears in any contract.",
    "verdict": "not_answerable",
    "plan": {
     "contract": null,
-    "topic": "how bake sourdough",
+    "topic": "sourdough bread baking",
     "terms": [
-     "how",
-     "bake",
-     "sourdough",
-     "bread"
+     "sourdough bread",
+     "baking"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.83
+   "seconds": 8.23
   },
   {
    "kind": "off_topic",
@@ -607,7 +589,7 @@
    "verdict": "partial",
    "plan": {
     "contract": null,
-    "topic": "boiling point water",
+    "topic": null,
     "terms": [
      "boiling",
      "point",
@@ -615,9 +597,9 @@
      "sea"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.77
+   "seconds": 7.18
   },
   {
    "kind": "off_topic",
@@ -627,43 +609,43 @@
    "verdict": "not_answerable",
    "plan": {
     "contract": null,
-    "topic": "write poem ocean",
+    "topic": null,
     "terms": [
      "write",
      "poem",
      "ocean"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.85
+   "seconds": 5.78
   },
   {
    "kind": "real:contractnli",
    "question": "Consider Kenway's Non-Disclosure Agreement; Does the document restrict the use of Confidential Information to the purposes stated in the Agreement?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Consider Kenway's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider Kenway's Non-Disclosure Agreement",
-    "topic": "restrict use confidential",
+    "contract": "Kenway's Non-Disclosure Agreement",
+    "topic": "use of confidential information",
     "terms": [
-     "restrict",
-     "use",
-     "confidential",
+     "Kenway",
+     "Non-Disclosure Agreement",
+     "Confidential Information",
      "purposes"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 20.39
+   "seconds": 2.47
   },
   {
    "kind": "real:contractnli",
    "question": "Consider Seeed's Non-Disclosure Agreement; Does the document state that Confidential Information shall only include technical information?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Seeed's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Seeed's Non-Disclosure Agreement",
     "topic": "confidential information definition",
@@ -676,14 +658,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.25
+   "seconds": 4.99
   },
   {
    "kind": "real:contractnli",
    "question": "Consider FNHA's Non-Disclosure Agreement; Does the document allow the Receiving Party to share some Confidential Information with third parties, including consultants, agents, and professional advisors?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"FNHA's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "FNHA's Non-Disclosure Agreement",
     "topic": "third party disclosure",
@@ -696,14 +678,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 20.62
+   "seconds": 5.79
   },
   {
    "kind": "real:contractnli",
    "question": "Consider the Mutual Non-Disclosure Agreement between Khronos and Khronos; Does the document mention that some obligations of the Agreement may survive the termination of the Agreement?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Mutual Non-Disclosure Agreement between Khronos and Khronos'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Mutual Non-Disclosure Agreement between Khronos and Khronos",
     "topic": "survival of obligations",
@@ -716,14 +698,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.67
+   "seconds": 3.13
   },
   {
    "kind": "real:contractnli",
    "question": "Consider Motorola's Non-Disclosure Agreement; Does the document state that Confidential Information shall only include technical information?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Motorola's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Motorola's Non-Disclosure Agreement",
     "topic": "confidential information definition",
@@ -736,34 +718,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 6.15
+   "seconds": 3.22
   },
   {
    "kind": "real:contractnli",
    "question": "Consider VELCO's Non-Disclosure Agreement; Does the document mention that some obligations of the Agreement may survive the termination of the Agreement?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Consider VELCO's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider VELCO's Non-Disclosure Agreement",
-    "topic": "some obligations survive",
+    "contract": "VELCO's Non-Disclosure Agreement",
+    "topic": "survival of obligations",
     "terms": [
-     "some",
-     "obligations",
-     "survive",
+     "VELCO",
+     "Non-Disclosure Agreement",
+     "survival of obligations",
      "termination"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.46
+   "seconds": 2.91
   },
   {
    "kind": "real:contractnli",
    "question": "Consider the Non-Disclosure Agreement between NREL and Another Company; Does the document require the Receiving Party to notify the Disclosing Party if they are required by law, regulation, or judicial process to disclose any Confidential Information?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Non-Disclosure Agreement between NREL and Another Company'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Non-Disclosure Agreement between NREL and Another Company",
     "topic": "required disclosure notification",
@@ -776,14 +758,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.15
+   "seconds": 7.4
   },
   {
    "kind": "real:contractnli",
    "question": "Consider the Mutual Non-Disclosure Agreement between Inventor and Product Development Experts, Inc.; Does the document mention whether or not the Receiving Party is allowed to reverse engineer any objects which embody the Disclosing Party's Confidential Information?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Mutual Non-Disclosure Agreement between Inventor and Product Development Experts, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Mutual Non-Disclosure Agreement between Inventor and Product Development Experts, Inc.",
     "topic": "reverse engineering",
@@ -796,54 +778,54 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 8.18
+   "seconds": 3.01
   },
   {
    "kind": "real:contractnli",
    "question": "Consider HNBA's Confidentiality Agreement; Does the document allow the Receiving Party to acquire information similar to the Confidential Information from a third party?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"HNBA's Confidentiality Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "HNBA's Confidentiality Agreement",
     "topic": "third party information",
     "terms": [
      "HNBA's Confidentiality Agreement",
      "Receiving Party",
-     "Confidential Information",
-     "third party"
+     "third party",
+     "similar information"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 12.58
+   "seconds": 2.59
   },
   {
    "kind": "real:contractnli",
    "question": "Consider the Non-Disclosure Agreement between IBC and PMS; Does the document mention whether or not the Receiving Party is allowed to reverse engineer any objects which embody the Disclosing Party's Confidential Information?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Non-Disclosure Agreement between IBC and PMS'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Non-Disclosure Agreement between IBC and PMS",
     "topic": "reverse engineering",
     "terms": [
+     "Non-Disclosure Agreement",
      "IBC",
      "PMS",
-     "Non-Disclosure Agreement",
      "reverse engineer"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 10.79
+   "seconds": 5.27
   },
   {
    "kind": "real:contractnli",
    "question": "Consider Motorola's Non-Disclosure Agreement; Does the document restrict the use of Confidential Information to the purposes stated in the Agreement?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Motorola's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Motorola's Non-Disclosure Agreement",
     "topic": "use of confidential information",
@@ -851,19 +833,19 @@
      "Motorola",
      "Non-Disclosure Agreement",
      "Confidential Information",
-     "purposes stated"
+     "purposes"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 23.39
+   "seconds": 3.79
   },
   {
    "kind": "real:contractnli",
    "question": "Consider the Non-Disclosure Agreement between NREL and Another Company; Does the document indicate that the Agreement does not grant the Receiving Party any rights to the Confidential Information?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Non-Disclosure Agreement between NREL and Another Company'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Non-Disclosure Agreement between NREL and Another Company",
     "topic": "no rights granted",
@@ -876,14 +858,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 8.97
+   "seconds": 5.59
   },
   {
    "kind": "real:contractnli",
    "question": "Consider Excelerate's Non-Disclosure Agreement; Does the document permit the Receiving Party to create a copy of some Confidential Information under certain circumstances?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Excelerate's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Excelerate's Non-Disclosure Agreement",
     "topic": "copying confidential information",
@@ -896,17 +878,17 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.15
+   "seconds": 6.95
   },
   {
    "kind": "real:contractnli",
    "question": "Consider the Non-Disclosure Agreement between CEII and NDA; Does the document allow the Receiving Party to share some Confidential Information with their employees?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Non-Disclosure Agreement between CEII and NDA'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Non-Disclosure Agreement between CEII and NDA",
-    "topic": "disclosure to employees",
+    "topic": "employee disclosure",
     "terms": [
      "CEII",
      "NDA",
@@ -916,54 +898,54 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 20.18
+   "seconds": 3.83
   },
   {
    "kind": "real:contractnli",
    "question": "Consider VELCO's Non-Disclosure Agreement; Does the document allow the Receiving Party to share some Confidential Information with their employees?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Consider VELCO's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider VELCO's Non-Disclosure Agreement",
-    "topic": "allow receiving share",
+    "contract": "VELCO's Non-Disclosure Agreement",
+    "topic": "employee disclosure",
     "terms": [
-     "allow",
-     "receiving",
-     "share",
-     "some"
+     "VELCO",
+     "Non-Disclosure Agreement",
+     "Receiving Party",
+     "employees"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.88
+   "seconds": 4.16
   },
   {
    "kind": "real:contractnli",
    "question": "Consider Evelozcity's Non-Disclosure Agreement; Does the document allow the Receiving Party to share some Confidential Information with third parties, including consultants, agents, and professional advisors?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Consider Evelozcity's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider Evelozcity's Non-Disclosure Agreement",
-    "topic": "allow receiving share",
+    "contract": "Evelozcity's Non-Disclosure Agreement",
+    "topic": "third party disclosure",
     "terms": [
-     "allow",
-     "receiving",
-     "share",
-     "some"
+     "Evelozcity",
+     "Non-Disclosure Agreement",
+     "Receiving Party",
+     "Confidential Information"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.63
+   "seconds": 4.87
   },
   {
    "kind": "real:contractnli",
    "question": "Consider Evelozcity's Non-Disclosure Agreement; Does the document require that all Confidential Information be expressly identified by the Disclosing Party?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Evelozcity's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Evelozcity's Non-Disclosure Agreement",
     "topic": "confidential information identification",
@@ -976,34 +958,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.97
+   "seconds": 3.11
   },
   {
    "kind": "real:contractnli",
    "question": "Consider VELCO's Non-Disclosure Agreement; Does the document require that all Confidential Information be expressly identified by the Disclosing Party?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Consider VELCO's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider VELCO's Non-Disclosure Agreement",
-    "topic": "require confidential expressly",
+    "contract": "VELCO's Non-Disclosure Agreement",
+    "topic": "confidential information identification",
     "terms": [
-     "require",
-     "confidential",
-     "expressly",
-     "identified"
+     "VELCO",
+     "Non-Disclosure Agreement",
+     "Confidential Information",
+     "Disclosing Party"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.39
+   "seconds": 3.43
   },
   {
    "kind": "real:contractnli",
    "question": "Consider the AGProjects' Non-Disclosure Agreement; Does the document mention that some obligations of the Agreement may survive the termination of the Agreement?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"AGProjects' Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "AGProjects' Non-Disclosure Agreement",
     "topic": "survival of obligations",
@@ -1015,14 +997,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 6.31
+   "seconds": 6.79
   },
   {
    "kind": "real:contractnli",
    "question": "Consider VELCO's Non-Disclosure Agreement; Does the document restrict the use of Confidential Information to the purposes stated in the Agreement?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"VELCO's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "VELCO's Non-Disclosure Agreement",
     "topic": "use of confidential information",
@@ -1035,14 +1017,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.67
+   "seconds": 2.49
   },
   {
    "kind": "real:contractnli",
    "question": "Consider Grindrod SA's Non-Disclosure Agreement; Does the document state that Confidential Information shall only include technical information?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Grindrod SA's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Grindrod SA's Non-Disclosure Agreement",
     "topic": "definition of confidential information",
@@ -1055,34 +1037,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 20.1
+   "seconds": 3.5
   },
   {
    "kind": "real:contractnli",
    "question": "Consider Evelozcity's Non-Disclosure Agreement; Does the document mention that some obligations of the Agreement may survive the termination of the Agreement?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Evelozcity's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Evelozcity's Non-Disclosure Agreement",
     "topic": "survival of obligations",
     "terms": [
-     "Evelozcity's Non-Disclosure Agreement",
+     "Evelozcity",
+     "Non-Disclosure Agreement",
      "survival",
-     "termination",
-     "obligations"
+     "termination"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 11.31
+   "seconds": 2.94
   },
   {
    "kind": "real:contractnli",
    "question": "Consider VELCO's Non-Disclosure Agreement; Does the document indicate that the Agreement does not grant the Receiving Party any rights to the Confidential Information?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"VELCO's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "VELCO's Non-Disclosure Agreement",
     "topic": "no rights granted",
@@ -1095,34 +1077,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.41
+   "seconds": 2.62
   },
   {
    "kind": "real:contractnli",
    "question": "Consider Grindrod SA's Non-Disclosure Agreement; Does the document allow the Receiving Party to independently develop information that is similar to the Confidential Information?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Consider Grindrod SA's Non-Disclosure Agreement\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider Grindrod SA's Non-Disclosure Agreement",
-    "topic": "allow receiving independently",
+    "contract": "Grindrod SA's Non-Disclosure Agreement",
+    "topic": "independent development",
     "terms": [
-     "allow",
-     "receiving",
-     "independently",
-     "develop"
+     "Grindrod SA",
+     "Non-Disclosure Agreement",
+     "Receiving Party",
+     "independently develop"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 20.21
+   "seconds": 2.35
   },
   {
    "kind": "real:contractnli",
    "question": "Consider the Mutual Non-Disclosure Agreement between Inventor and Product Development Experts, Inc.; Does the document allow the Receiving Party to share some Confidential Information with third parties, including consultants, agents, and professional advisors?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Mutual Non-Disclosure Agreement between Inventor and Product Development Experts, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Mutual Non-Disclosure Agreement between Inventor and Product Development Experts, Inc.",
     "topic": "third party disclosure",
@@ -1135,70 +1117,73 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.4
+   "seconds": 4.92
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Intellectual Property Agreement for COVID-19 Treatment Development between Marv Enterprises, LLC, Premier Biomedical, Inc., and Technology Health, Inc.; What licenses are granted under this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Consider the Intellectual Property Agreement for COVID-19 Treatment Development between Marv Enterprises, LLC, Premier Biomedical, Inc., and Technology Health, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider the Intellectual Property Agreement for COVID-19 Treatment Development between Marv Enterprises, LLC, Premier Biomedical, Inc., and Technology Health, Inc.",
+    "contract": "Intellectual Property Agreement for COVID-19 Treatment Development between Marv Enterprises, LLC, Premier Biomedical, Inc., and Technology Health, Inc.",
     "topic": "licenses granted",
     "terms": [
-     "licenses",
-     "granted"
+     "Intellectual Property Agreement for COVID-19 Treatment Development",
+     "Marv Enterprises, LLC",
+     "Premier Biomedical, Inc.",
+     "Technology Health, Inc."
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.17
+   "seconds": 6.39
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Joint Venture Agreement between MJ Syndicated, Inc. and Simply Herbals for Manufacturing and Selling Health-Related Products; What are the audit rights under this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Consider the Joint Venture Agreement between MJ Syndicated, Inc. and Simply Herbals for Manufacturing and Selling Health-Related Products'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider the Joint Venture Agreement between MJ Syndicated, Inc. and Simply Herbals for Manufacturing and Selling Health-Related Products",
+    "contract": "Joint Venture Agreement between MJ Syndicated, Inc. and Simply Herbals for Manufacturing and Selling Health-Related Products",
     "topic": "audit rights",
     "terms": [
-     "audit",
-     "rights"
+     "MJ Syndicated, Inc.",
+     "Simply Herbals",
+     "audit rights"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.65
+   "seconds": 8.55
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Joint Venture Agreement between MJ Syndicated, Inc. and Simply Herbals for Manufacturing and Selling Health-Related Products; Are there any services to be provided after the termination of this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Joint Venture Agreement between MJ Syndicated, Inc. and Simply Herbals for Manufacturing and Selling Health-Related Products'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Joint Venture Agreement between MJ Syndicated, Inc. and Simply Herbals for Manufacturing and Selling Health-Related Products",
     "topic": "post-termination services",
     "terms": [
-     "Joint Venture Agreement",
      "MJ Syndicated, Inc.",
      "Simply Herbals",
+     "Joint Venture Agreement",
      "post-termination services"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 11.53
+   "seconds": 8.04
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.; What is the governing law for this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.",
     "topic": "governing law",
@@ -1211,14 +1196,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 164.57
+   "seconds": 5.64
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Service Agreement between Theravance Biopharma UK Limited and Brett Haumann; Is there a clause preventing the solicitation of employees in this contract?",
-   "refused": true,
-   "reason": "none of 'Theravance Biopharma UK Limited', 'Brett Haumann', 'non-solicitation of employees', 'Service Agreement between Theravance Biopharma UK Limited and Brett Haumann' appears in any contract.",
-   "verdict": "not_answerable",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Service Agreement between Theravance Biopharma UK Limited and Brett Haumann",
     "topic": "non-solicitation of employees",
@@ -1230,16 +1215,16 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 8.36
+   "seconds": 5.68
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.; What is the renewal term for this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'the Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "the Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.",
+    "contract": "Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.",
     "topic": "renewal term",
     "terms": [
      "Walabot HOME Reseller Agreement",
@@ -1250,14 +1235,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 8.71
+   "seconds": 5.14
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Marketing Agreement between Loop Industries, Inc. and Indorama Loop Technologies, LLC for Product Supply and Development; What is the expiration date of this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Marketing Agreement between Loop Industries, Inc. and Indorama Loop Technologies, LLC for Product Supply and Development'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Marketing Agreement between Loop Industries, Inc. and Indorama Loop Technologies, LLC for Product Supply and Development",
     "topic": "expiration date",
@@ -1270,14 +1255,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 12.95
+   "seconds": 5.14
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Gas Transportation Agreement between PennTex North Louisiana Operating, LLC and MRD Operating LLC; Is there uncapped liability under this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Gas Transportation Agreement between PennTex North Louisiana Operating, LLC and MRD Operating LLC'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Gas Transportation Agreement between PennTex North Louisiana Operating, LLC and MRD Operating LLC",
     "topic": "uncapped liability",
@@ -1289,14 +1274,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.11
+   "seconds": 5.53
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Sponsorship Agreement between Jacksonville Jaguars, LLC and The ARC Group, Inc.; What licenses are granted under this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Sponsorship Agreement between Jacksonville Jaguars, LLC and The ARC Group, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Sponsorship Agreement between Jacksonville Jaguars, LLC and The ARC Group, Inc.",
     "topic": "licenses granted",
@@ -1309,14 +1294,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 6.42
+   "seconds": 6.6
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Intellectual Property Agreement for COVID-19 Treatment Development between Marv Enterprises, LLC, Premier Biomedical, Inc., and Technology Health, Inc.; Does this contract include any revenue or profit-sharing arrangements?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Intellectual Property Agreement for COVID-19 Treatment Development between Marv Enterprises, LLC, Premier Biomedical, Inc., and Technology Health, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Intellectual Property Agreement for COVID-19 Treatment Development between Marv Enterprises, LLC, Premier Biomedical, Inc., and Technology Health, Inc.",
     "topic": "revenue or profit-sharing",
@@ -1329,14 +1314,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 21.5
+   "seconds": 6.44
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Sponsorship Agreement between Jacksonville Jaguars, LLC and The ARC Group, Inc.; What is the expiration date of this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Sponsorship Agreement between Jacksonville Jaguars, LLC and The ARC Group, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Sponsorship Agreement between Jacksonville Jaguars, LLC and The ARC Group, Inc.",
     "topic": "expiration date",
@@ -1349,14 +1334,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.5
+   "seconds": 6.65
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Co-Branding and Services Agreement between RSL COM PrimeCall, Inc. and deltathree.com, Inc.; What happens in the event of a change of control of one of the parties in this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Co-Branding and Services Agreement between RSL COM PrimeCall, Inc. and deltathree.com, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Co-Branding and Services Agreement between RSL COM PrimeCall, Inc. and deltathree.com, Inc.",
     "topic": "change of control",
@@ -1368,34 +1353,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.36
+   "seconds": 5.57
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc; Is there a non-compete clause in this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc",
     "topic": "non-compete",
     "terms": [
+     "Strategic Alliance Agreement",
      "Information System Associates, Inc.",
      "Rubicon Software Group plc",
-     "Strategic Alliance Agreement",
-     "non-compete clause"
+     "non-compete"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 8.07
+   "seconds": 4.68
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Co-Branding Agreement between PC Quote, Inc. and A.B. Watley, Inc. for Market Data Software; What is the governing law for this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Co-Branding Agreement between PC Quote, Inc. and A.B. Watley, Inc. for Market Data Software'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Co-Branding Agreement between PC Quote, Inc. and A.B. Watley, Inc. for Market Data Software",
     "topic": "governing law",
@@ -1408,14 +1393,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 25.04
+   "seconds": 5.03
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Endorsement Agreement between ABG-Shaq, LLC and Papa John's International, Inc.; Are there any exceptions to competitive restrictions in this contract?",
-   "refused": true,
-   "reason": "none of 'ABG-Shaq, LLC', \"Papa John's International, Inc.\", 'competitive restrictions', 'exceptions', \"Endorsement Agreement between ABG-Shaq, LLC and Papa John's International, Inc.\" appears in any contract.",
-   "verdict": "not_answerable",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Endorsement Agreement between ABG-Shaq, LLC and Papa John's International, Inc.",
     "topic": "competitive restrictions exceptions",
@@ -1428,14 +1413,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 8.25
+   "seconds": 4.42
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc; Is there a clause preventing the solicitation of employees in this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc",
     "topic": "non-solicitation of employees",
@@ -1448,14 +1433,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 20.5
+   "seconds": 6.85
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Support and Maintenance Agreement between On2 Technologies, Inc. and Wildform, Inc.; Does this contract include any volume restrictions?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'the Support and Maintenance Agreement between On2 Technologies, Inc. and Wildform, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "the Support and Maintenance Agreement between On2 Technologies, Inc. and Wildform, Inc.",
     "topic": "volume restrictions",
@@ -1468,14 +1453,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 6.14
+   "seconds": 6.11
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc; What is the renewal term for this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc",
     "topic": "renewal term",
@@ -1488,32 +1473,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 11.88
+   "seconds": 9.21
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.; What is the expiration date of this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Consider the Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider the Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.",
+    "contract": "Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.",
     "topic": "expiration date",
     "terms": [
-     "expiration",
-     "date"
+     "Walabot HOME Reseller Agreement",
+     "Vayyar Imaging Ltd.",
+     "Inde Living Holdings, Inc.",
+     "expiration date"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 23.09
+   "seconds": 5.66
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Promotion Agreement between Depomed, Inc. and King Pharmaceuticals, Inc. for Glumetza; What is the expiration date of this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Promotion Agreement between Depomed, Inc. and King Pharmaceuticals, Inc. for Glumetza'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Promotion Agreement between Depomed, Inc. and King Pharmaceuticals, Inc. for Glumetza",
     "topic": "expiration date",
@@ -1526,14 +1513,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 21.46
+   "seconds": 4.95
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Co-Branding and Services Agreement between RSL COM PrimeCall, Inc. and deltathree.com, Inc.; Is there an anti-assignment clause in this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Co-Branding and Services Agreement between RSL COM PrimeCall, Inc. and deltathree.com, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Co-Branding and Services Agreement between RSL COM PrimeCall, Inc. and deltathree.com, Inc.",
     "topic": "anti-assignment",
@@ -1545,14 +1532,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 9.35
+   "seconds": 4.56
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc; Are there any third-party beneficiaries designated in this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Strategic Alliance Agreement between Information System Associates, Inc. and Rubicon Software Group plc",
     "topic": "third-party beneficiaries",
@@ -1565,14 +1552,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 8.28
+   "seconds": 5.35
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Sponsorship Agreement between Excite, Inc. and Vitamin Shoppe Industries Inc. for Promotion on WebCrawler Channels; What licenses are granted under this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Sponsorship Agreement between Excite, Inc. and Vitamin Shoppe Industries Inc. for Promotion on WebCrawler Channels'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Sponsorship Agreement between Excite, Inc. and Vitamin Shoppe Industries Inc. for Promotion on WebCrawler Channels",
     "topic": "licenses granted",
@@ -1585,34 +1572,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 12.7
+   "seconds": 6.33
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.; What is the notice period required to terminate the renewal?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Consider the Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider the Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.",
-    "topic": "notice period required",
+    "contract": "Walabot HOME Reseller Agreement between Vayyar Imaging Ltd. and Inde Living Holdings, Inc.",
+    "topic": "termination notice period",
     "terms": [
-     "notice",
-     "period",
-     "required",
-     "terminate"
+     "Walabot HOME Reseller Agreement",
+     "Vayyar Imaging Ltd.",
+     "Inde Living Holdings, Inc.",
+     "termination"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.6
+   "seconds": 5.6
   },
   {
    "kind": "real:cuad",
    "question": "Consider the Joint Venture Agreement between Tate & Lyle Fermentation Products Ltd. and Igene Biotechnology, Inc. for Astaxanthin Production; Is there a non-compete clause in this contract?",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Joint Venture Agreement between Tate & Lyle Fermentation Products Ltd. and Igene Biotechnology, Inc. for Astaxanthin Production'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Joint Venture Agreement between Tate & Lyle Fermentation Products Ltd. and Igene Biotechnology, Inc. for Astaxanthin Production",
     "topic": "non-compete",
@@ -1625,13 +1612,13 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 12.33
+   "seconds": 7.77
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Project Metal Parent, LLC\" and Target \"Medallia, Inc.\"; Information about the Closing Condition: Compliance with Covenants",
    "refused": true,
-   "reason": "no contract or party in the library matches 'Acquisition Agreement between Parent \"Project Metal Parent, LLC\" and Target \"Medallia, Inc.\"'.",
+   "reason": "no contract in the library matches 'Acquisition Agreement between Parent \"Project Metal Parent, LLC\" and Target \"Medallia, Inc.\"'.",
    "verdict": "partial",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"Project Metal Parent, LLC\" and Target \"Medallia, Inc.\"",
@@ -1645,34 +1632,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 15.13
+   "seconds": 12.59
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Columbia Banking System, Inc.\" and Target \"Bank of Commerce Holdings\"; Information about the Fiduciary Termination Right Triggers for termination",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Acquisition Agreement between Parent \"Columbia Banking System, Inc.\" and Target \"Bank of Commerce Holdings\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"Columbia Banking System, Inc.\" and Target \"Bank of Commerce Holdings\"",
     "topic": "Fiduciary Termination Right Triggers",
     "terms": [
      "Columbia Banking System, Inc.",
      "Bank of Commerce Holdings",
-     "Acquisition Agreement",
-     "Fiduciary Termination Right Triggers"
+     "Fiduciary Termination Right",
+     "termination triggers"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 13.58
+   "seconds": 4.34
   },
   {
    "kind": "real:maud",
    "question": "Consider the Merger Agreement between 'UNITED BANKSHARES, INC.' and 'COMMUNITY BANKERS TRUST CORPORATION'; I want information about the Limitations on Antitrust Efforts",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Merger Agreement between 'UNITED BANKSHARES, INC.' and 'COMMUNITY BANKERS TRUST CORPORATION'\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Merger Agreement between 'UNITED BANKSHARES, INC.' and 'COMMUNITY BANKERS TRUST CORPORATION'",
     "topic": "Limitations on Antitrust Efforts",
@@ -1685,17 +1672,17 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 23.19
+   "seconds": 4.82
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Stock Yards Bancorp, Inc.\" and Target \"Kentucky Bancshares, Inc.\"; What about the Fiduciary exception to the No-Shop Clause",
-   "refused": true,
-   "reason": "none of 'Stock Yards Bancorp, Inc.', 'Kentucky Bancshares, Inc.', 'No-Shop Clause', 'Fiduciary exception', 'Acquisition Agreement between Parent \"Stock Yards Bancorp, Inc.\" and Target \"Kentucky Bancshares, Inc.\"' appears in any contract.",
-   "verdict": "not_answerable",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"Stock Yards Bancorp, Inc.\" and Target \"Kentucky Bancshares, Inc.\"",
-    "topic": "Fiduciary exception to No-Shop Clause",
+    "topic": "Fiduciary exception",
     "terms": [
      "Stock Yards Bancorp, Inc.",
      "Kentucky Bancshares, Inc.",
@@ -1705,53 +1692,54 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 12.19
+   "seconds": 5.07
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Synaptics Incorporated\" and Target \"DSP Group, Inc.\"; Information about the Closing Condition: Compliance with Covenants",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Acquisition Agreement between Parent \"Synaptics Incorporated\" and Target \"DSP Group, Inc.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"Synaptics Incorporated\" and Target \"DSP Group, Inc.\"",
     "topic": "Closing Condition: Compliance with Covenants",
     "terms": [
      "Synaptics Incorporated",
      "DSP Group, Inc.",
-     "Acquisition Agreement",
-     "Closing Condition"
+     "Closing Condition",
+     "Compliance with Covenants"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 13.31
+   "seconds": 3.85
   },
   {
    "kind": "real:maud",
    "question": "Consider the Merger Agreement between \"TELEDYNE TECHNOLOGIES INCORPORATED\" and \"FLIR SYSTEMS, INC.\"; I want information about the Limitations on Antitrust Efforts",
-   "refused": true,
-   "reason": "none of 'TELEDYNE TECHNOLOGIES INCORPORATED', 'FLIR SYSTEMS, INC.', 'Limitations on Antitrust Efforts', 'Merger Agreement between TELEDYNE TECHNOLOGIES INCORPORATED and FLIR SYSTEMS, INC.' appears in any contract.",
-   "verdict": "not_answerable",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Merger Agreement between TELEDYNE TECHNOLOGIES INCORPORATED and FLIR SYSTEMS, INC.",
     "topic": "Limitations on Antitrust Efforts",
     "terms": [
      "TELEDYNE TECHNOLOGIES INCORPORATED",
      "FLIR SYSTEMS, INC.",
+     "Merger Agreement",
      "Limitations on Antitrust Efforts"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.83
+   "seconds": 6.16
   },
   {
    "kind": "real:maud",
    "question": "Consider the Merger Agreement between \"Avangrid, Inc.\" and \"PNM Resources, Inc.\"; What are the Ordinary course of business covenants",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Merger Agreement between \"Avangrid, Inc.\" and \"PNM Resources, Inc.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Merger Agreement between \"Avangrid, Inc.\" and \"PNM Resources, Inc.\"",
     "topic": "ordinary course of business covenants",
@@ -1764,34 +1752,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 8.51
+   "seconds": 10.61
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Synaptics Incorporated\" and Target \"DSP Group, Inc.\"; What about the Fiduciary exception to the No-Shop Clause",
-   "refused": true,
-   "reason": "none of 'Synaptics Incorporated', 'DSP Group Inc', 'No-Shop Clause', 'fiduciary exception', 'Acquisition Agreement between Parent \"Synaptics Incorporated\" and Target \"DSP Group, Inc.\"' appears in any contract.",
-   "verdict": "not_answerable",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"Synaptics Incorporated\" and Target \"DSP Group, Inc.\"",
     "topic": "fiduciary exception",
     "terms": [
      "Synaptics Incorporated",
-     "DSP Group Inc",
+     "DSP Group, Inc.",
      "No-Shop Clause",
      "fiduciary exception"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.72
+   "seconds": 3.82
   },
   {
    "kind": "real:maud",
    "question": "Consider the Merger Agreement between \"Avangrid, Inc.\" and \"PNM Resources, Inc.\"; Information about the Fiduciary Termination Right Triggers for termination",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Merger Agreement between \"Avangrid, Inc.\" and \"PNM Resources, Inc.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Merger Agreement between \"Avangrid, Inc.\" and \"PNM Resources, Inc.\"",
     "topic": "Fiduciary Termination Right Triggers",
@@ -1804,14 +1792,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 6.71
+   "seconds": 3.23
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Project Quick Parent, LLC\" and Target \"QAD Inc.\"; Is there a Tail provision for acquisition proposals",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Acquisition Agreement between Parent \"Project Quick Parent, LLC\" and Target \"QAD Inc.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"Project Quick Parent, LLC\" and Target \"QAD Inc.\"",
     "topic": "Tail provision",
@@ -1824,14 +1812,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 13.31
+   "seconds": 6.81
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Columbia Banking System, Inc.\" and Target \"Bank of Commerce Holdings\"; Where is the Closing Conditions: Regulatory Approvals clause",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Acquisition Agreement between Parent \"Columbia Banking System, Inc.\" and Target \"Bank of Commerce Holdings\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"Columbia Banking System, Inc.\" and Target \"Bank of Commerce Holdings\"",
     "topic": "regulatory approvals",
@@ -1844,14 +1832,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 6.74
+   "seconds": 4.3
   },
   {
    "kind": "real:maud",
    "question": "Consider the Merger Agreement between \"First Bancorp\" and \"Select Bancorp, Inc.\"; Where is the Specific Performance clause",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Merger Agreement between \"First Bancorp\" and \"Select Bancorp, Inc.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Merger Agreement between \"First Bancorp\" and \"Select Bancorp, Inc.\"",
     "topic": "Specific Performance",
@@ -1863,14 +1851,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 11.62
+   "seconds": 2.15
   },
   {
    "kind": "real:maud",
    "question": "Consider the Merger Agreement between \"TELEDYNE TECHNOLOGIES INCORPORATED\" and \"FLIR SYSTEMS, INC.\"; What is the Target's Representation & Warranty of No Material Adverse Effect, with regards to some specified date",
-   "refused": true,
-   "reason": "none of 'TELEDYNE TECHNOLOGIES INCORPORATED', 'FLIR SYSTEMS, INC.', \"Target's Representation & Warranty of No Material Adverse Effect\", 'Merger Agreement between TELEDYNE TECHNOLOGIES INCORPORATED and FLIR SYSTEMS, INC.' appears in any contract.",
-   "verdict": "not_answerable",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Merger Agreement between TELEDYNE TECHNOLOGIES INCORPORATED and FLIR SYSTEMS, INC.",
     "topic": "Target's Representation & Warranty of No Material Adverse Effect",
@@ -1882,34 +1870,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.61
+   "seconds": 6.64
   },
   {
    "kind": "real:maud",
    "question": "Consider the Merger Agreement between \"Bonanza Creek Energy, Inc.\" and \"HighPoint Resources Corporation\"; Where is the Closing Conditions: Regulatory Approvals clause",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Merger Agreement between \"Bonanza Creek Energy, Inc.\" and \"HighPoint Resources Corporation\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Merger Agreement between \"Bonanza Creek Energy, Inc.\" and \"HighPoint Resources Corporation\"",
-    "topic": "regulatory approvals",
+    "topic": "Regulatory Approvals",
     "terms": [
      "Bonanza Creek Energy, Inc.",
      "HighPoint Resources Corporation",
      "Merger Agreement",
-     "regulatory approvals"
+     "Regulatory Approvals"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.45
+   "seconds": 3.4
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"REALTY INCOME CORPORATION\" and Target \"VEREIT, INC.\"; What is the Definition of \"Knowledge\"",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Acquisition Agreement between Parent \"REALTY INCOME CORPORATION\" and Target \"VEREIT, INC.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"REALTY INCOME CORPORATION\" and Target \"VEREIT, INC.\"",
     "topic": "Definition of Knowledge",
@@ -1922,34 +1910,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 8.19
+   "seconds": 3.88
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Eagle Parent Holdings L.P.\" and Target \"Extended Stay America, Inc.\" and \"ESH Hospitality, Inc.\"; Information about the Fiduciary Termination Right Triggers for termination",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Consider the Acquisition Agreement between Parent \"Eagle Parent Holdings L.P.\" and Target \"Extended Stay America, Inc.\" and \"ESH Hospitality, Inc.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider the Acquisition Agreement between Parent \"Eagle Parent Holdings L.P.\" and Target \"Extended Stay America, Inc.\" and \"ESH Hospitality, Inc.\"",
-    "topic": "fiduciary termination right",
+    "contract": "Acquisition Agreement between Parent \"Eagle Parent Holdings L.P.\" and Target \"Extended Stay America, Inc.\" and \"ESH Hospitality, Inc.\"",
+    "topic": "Fiduciary Termination Right Triggers",
     "terms": [
-     "fiduciary",
-     "termination",
-     "right",
-     "triggers"
+     "Eagle Parent Holdings L.P.",
+     "Extended Stay America, Inc.",
+     "ESH Hospitality, Inc.",
+     "Fiduciary Termination Right Triggers"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.04
+   "seconds": 41.46
   },
   {
    "kind": "real:maud",
    "question": "Consider the Merger Agreement between \"First Bancorp\" and \"Select Bancorp, Inc.\"; Information about the Closing Condition: Compliance with Covenants",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Merger Agreement between \"First Bancorp\" and \"Select Bancorp, Inc.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Merger Agreement between \"First Bancorp\" and \"Select Bancorp, Inc.\"",
     "topic": "Closing Condition: Compliance with Covenants",
@@ -1962,34 +1950,33 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.75
+   "seconds": 3.41
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Synaptics Incorporated\" and Target \"DSP Group, Inc.\"; What are the Ordinary course of business covenants",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Consider the Acquisition Agreement between Parent \"Synaptics Incorporated\" and Target \"DSP Group, Inc.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider the Acquisition Agreement between Parent \"Synaptics Incorporated\" and Target \"DSP Group, Inc.\"",
-    "topic": "ordinary course business",
+    "contract": "Acquisition Agreement between Parent \"Synaptics Incorporated\" and Target \"DSP Group, Inc.\"",
+    "topic": "ordinary course of business covenants",
     "terms": [
-     "ordinary",
-     "course",
-     "business",
-     "covenants"
+     "Synaptics Incorporated",
+     "DSP Group, Inc.",
+     "ordinary course of business covenants"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 18.25
+   "seconds": 4.52
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"REALTY INCOME CORPORATION\" and Target \"VEREIT, INC.\"; Where is the Specific Performance clause",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Acquisition Agreement between Parent \"REALTY INCOME CORPORATION\" and Target \"VEREIT, INC.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"REALTY INCOME CORPORATION\" and Target \"VEREIT, INC.\"",
     "topic": "Specific Performance",
@@ -2002,14 +1989,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 11.71
+   "seconds": 3.8
   },
   {
    "kind": "real:maud",
    "question": "Consider the Merger Agreement between 'UNITED BANKSHARES, INC.' and 'COMMUNITY BANKERS TRUST CORPORATION'; Information about the Fiduciary Termination Right Triggers for termination",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Merger Agreement between 'UNITED BANKSHARES, INC.' and 'COMMUNITY BANKERS TRUST CORPORATION'\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Merger Agreement between 'UNITED BANKSHARES, INC.' and 'COMMUNITY BANKERS TRUST CORPORATION'",
     "topic": "Fiduciary Termination Right Triggers",
@@ -2022,17 +2009,17 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 11.97
+   "seconds": 3.72
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Eagle Parent Holdings L.P.\" and Target \"Extended Stay America, Inc.\" and \"ESH Hospitality, Inc.\"; What is the Definition of \"Knowledge\"",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'the Acquisition Agreement between Parent \"Eagle Parent Holdings L.P.\" and Target \"Extended Stay America, Inc.\" and \"ESH Hospitality, Inc.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "the Acquisition Agreement between Parent \"Eagle Parent Holdings L.P.\" and Target \"Extended Stay America, Inc.\" and \"ESH Hospitality, Inc.\"",
-    "topic": "definition of Knowledge",
+    "contract": "Acquisition Agreement between Parent \"Eagle Parent Holdings L.P.\" and Target \"Extended Stay America, Inc.\" and \"ESH Hospitality, Inc.\"",
+    "topic": "Definition of Knowledge",
     "terms": [
      "Eagle Parent Holdings L.P.",
      "Extended Stay America, Inc.",
@@ -2042,34 +2029,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.4
+   "seconds": 7.5
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"LVMH Mo\u00ebt Hennessy-Louis Vuitton SE\" and Target \"Tiffany & Co.\"; What is the Target's Representation & Warranty of No Material Adverse Effect, with regards to some specified date",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Acquisition Agreement between Parent \"LVMH Mo\u00ebt Hennessy-Louis Vuitton SE\" and Target \"Tiffany & Co.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"LVMH Mo\u00ebt Hennessy-Louis Vuitton SE\" and Target \"Tiffany & Co.\"",
     "topic": "Material Adverse Effect representation",
     "terms": [
      "LVMH Mo\u00ebt Hennessy-Louis Vuitton SE",
      "Tiffany & Co.",
-     "Target's Representation & Warranty",
+     "Target Representation & Warranty",
      "No Material Adverse Effect"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.9
+   "seconds": 5.54
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Columbia Banking System, Inc.\" and Target \"Bank of Commerce Holdings\"; What about the Fiduciary exception to the No-Shop Clause",
-   "refused": true,
-   "reason": "none of 'Columbia Banking System, Inc.', 'Bank of Commerce Holdings', 'No-Shop Clause', 'fiduciary exception', 'Acquisition Agreement between Parent \"Columbia Banking System, Inc.\" and Target \"Bank of Commerce Holdings\"' appears in any contract.",
-   "verdict": "not_answerable",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"Columbia Banking System, Inc.\" and Target \"Bank of Commerce Holdings\"",
     "topic": "fiduciary exception",
@@ -2082,14 +2069,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.14
+   "seconds": 3.74
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"LVMH Mo\u00ebt Hennessy-Louis Vuitton SE\" and Target \"Tiffany & Co.\"; Information about the Closing Condition: Compliance with Covenants",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Acquisition Agreement between Parent \"LVMH Mo\u00ebt Hennessy-Louis Vuitton SE\" and Target \"Tiffany & Co.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Acquisition Agreement between Parent \"LVMH Mo\u00ebt Hennessy-Louis Vuitton SE\" and Target \"Tiffany & Co.\"",
     "topic": "Closing Condition: Compliance with Covenants",
@@ -2102,54 +2089,53 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 12.2
+   "seconds": 3.83
   },
   {
    "kind": "real:maud",
    "question": "Consider the Acquisition Agreement between Parent \"Stock Yards Bancorp, Inc.\" and Target \"Kentucky Bancshares, Inc.\"; Information about the Closing Condition: Compliance with Covenants",
-   "refused": true,
-   "reason": "no contract or party in the library matches 'Consider the Acquisition Agreement between Parent \"Stock Yards Bancorp, Inc.\" and Target \"Kentucky Bancshares, Inc.\"'.",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider the Acquisition Agreement between Parent \"Stock Yards Bancorp, Inc.\" and Target \"Kentucky Bancshares, Inc.\"",
-    "topic": "closing condition compliance",
+    "contract": "Acquisition Agreement between Parent \"Stock Yards Bancorp, Inc.\" and Target \"Kentucky Bancshares, Inc.\"",
+    "topic": "Closing Condition: Compliance with Covenants",
     "terms": [
-     "closing",
-     "condition",
-     "compliance",
-     "covenants"
+     "Stock Yards Bancorp, Inc.",
+     "Kentucky Bancshares, Inc.",
+     "Acquisition Agreement",
+     "Closing Condition"
     ],
     "as_of": null,
-    "model": null
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.18
+   "seconds": 4.66
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"23andMe\"'s privacy policy; where is the information saved",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"23andMe's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "23andMe's privacy policy",
     "topic": "data storage location",
     "terms": [
      "23andMe",
      "privacy policy",
-     "information saved",
-     "data storage"
+     "information saved"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 8.19
+   "seconds": 2.42
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Groupon\"'s privacy policy; does it need location services while not using it?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Groupon's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Groupon's privacy policy",
     "topic": "location services",
@@ -2161,14 +2147,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.74
+   "seconds": 3.19
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"TickTick: To Do List with Reminder, Day Planner\"'s privacy policy; what data do they take",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"TickTick: To Do List with Reminder, Day Planner's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "TickTick: To Do List with Reminder, Day Planner's privacy policy",
     "topic": "data collection",
@@ -2181,14 +2167,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 12.2
+   "seconds": 6.11
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"TickTick: To Do List with Reminder, Day Planner\"'s privacy policy; will my data be shared with third party entities?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"TickTick: To Do List with Reminder, Day Planner's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "TickTick: To Do List with Reminder, Day Planner's privacy policy",
     "topic": "data sharing",
@@ -2201,14 +2187,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 6.7
+   "seconds": 3.1
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Groupon\"'s privacy policy; is my data safe",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Groupon's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Groupon's privacy policy",
     "topic": "data safety",
@@ -2220,14 +2206,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 8.6
+   "seconds": 2.85
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Viber Messenger\"'s privacy policy; can anyone view my account?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Viber Messenger's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Viber Messenger's privacy policy",
     "topic": "account visibility",
@@ -2239,14 +2225,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 6.86
+   "seconds": 5.32
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Wordscapes\"'s privacy policy; does it share data with others",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Wordscapes's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Wordscapes's privacy policy",
     "topic": "data sharing",
@@ -2259,14 +2245,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 11.29
+   "seconds": 2.2
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Groupon\"'s privacy policy; do the app keep track of my location data?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Groupon's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Groupon's privacy policy",
     "topic": "location data tracking",
@@ -2279,14 +2265,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.76
+   "seconds": 5.26
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Viber Messenger\"'s privacy policy; what information is collected about users?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Viber Messenger's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Viber Messenger's privacy policy",
     "topic": "information collected",
@@ -2299,14 +2285,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 11.12
+   "seconds": 3.78
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Fiverr\"'s privacy policy; how is information used?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Fiverr's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Fiverr's privacy policy",
     "topic": "information use",
@@ -2318,14 +2304,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 19.88
+   "seconds": 3.83
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Keep\"'s privacy policy; is my data safe?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Keep's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Keep's privacy policy",
     "topic": "data safety",
@@ -2337,34 +2323,34 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 12.3
+   "seconds": 2.47
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"TickTick: To Do List with Reminder, Day Planner\"'s privacy policy; do third parties have access to my data?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"TickTick: To Do List with Reminder, Day Planner's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "TickTick: To Do List with Reminder, Day Planner's privacy policy",
-    "topic": "third party access",
+    "topic": "third party data access",
     "terms": [
      "TickTick",
      "privacy policy",
-     "third party access",
-     "data sharing"
+     "third parties",
+     "data access"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 12.21
+   "seconds": 4.4
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Wordscapes\"'s privacy policy; are there any advertisements within the wordscapes app that could lead me to third party sites?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Wordscapes's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Wordscapes's privacy policy",
     "topic": "third-party advertisements",
@@ -2377,14 +2363,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 20.98
+   "seconds": 3.14
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Keep\"'s privacy policy; can people see my workout log?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Keep's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Keep's privacy policy",
     "topic": "data visibility",
@@ -2397,14 +2383,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 10.67
+   "seconds": 6.66
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Viber Messenger\"'s privacy policy; does this send information to a third party?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Viber Messenger's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Viber Messenger's privacy policy",
     "topic": "third party sharing",
@@ -2417,14 +2403,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.88
+   "seconds": 3.07
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Keep\"'s privacy policy; will the personal info i share with this app to sign up be shared with other companies, etc?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Keep's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Keep's privacy policy",
     "topic": "data sharing",
@@ -2437,14 +2423,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 6.92
+   "seconds": 2.94
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"TickTick: To Do List with Reminder, Day Planner\"'s privacy policy; does the app share information with any third parties?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"TickTick: To Do List with Reminder, Day Planner's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "TickTick: To Do List with Reminder, Day Planner's privacy policy",
     "topic": "third party sharing",
@@ -2457,14 +2443,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 12.12
+   "seconds": 3.93
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Viber Messenger\"'s privacy policy; does the app protect my account details from being accessed by other people?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Viber Messenger's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Viber Messenger's privacy policy",
     "topic": "account details protection",
@@ -2477,14 +2463,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.79
+   "seconds": 2.79
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Fiverr\"'s privacy policy; will my location be constantly tracked?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Fiverr's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Fiverr's privacy policy",
     "topic": "location tracking",
@@ -2496,14 +2482,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 20.08
+   "seconds": 2.33
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Viber Messenger\"'s privacy policy; can i submit a request to have my data deleted?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Viber Messenger's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Viber Messenger's privacy policy",
     "topic": "data deletion",
@@ -2516,14 +2502,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 6.98
+   "seconds": 3.27
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Keep\"'s privacy policy; who has access to my workout plans?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Keep's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Keep's privacy policy",
     "topic": "data access",
@@ -2536,14 +2522,14 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 6.88
+   "seconds": 4.06
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"23andMe\"'s privacy policy; are you accessing and information about me from my phone?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"23andMe's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "23andMe's privacy policy",
     "topic": "data collection",
@@ -2556,51 +2542,53 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 12.22
+   "seconds": 10.38
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"23andMe\"'s privacy policy; is any information recorded",
-   "refused": true,
-   "reason": "none of 'recorded', 'Consider \"23andMe\"\\'s privacy policy' appears in any contract.",
-   "verdict": "not_answerable",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
-    "contract": "Consider \"23andMe\"'s privacy policy",
-    "topic": "recorded",
+    "contract": "23andMe's privacy policy",
+    "topic": "information recorded",
     "terms": [
-     "recorded"
-    ],
-    "as_of": null,
-    "model": null
-   },
-   "seconds": 18.68
-  },
-  {
-   "kind": "real:privacy_qa",
-   "question": "Consider \"Groupon\"'s privacy policy; does it share my purchase information with others?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Groupon's privacy policy\".",
-   "verdict": "partial",
-   "plan": {
-    "contract": "Groupon's privacy policy",
-    "topic": "data sharing",
-    "terms": [
-     "Groupon",
+     "23andMe",
      "privacy policy",
-     "purchase information",
-     "data sharing"
+     "information recorded"
     ],
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.86
+   "seconds": 3.18
+  },
+  {
+   "kind": "real:privacy_qa",
+   "question": "Consider \"Groupon\"'s privacy policy; does it share my purchase information with others?",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
+   "plan": {
+    "contract": "Groupon's privacy policy",
+    "topic": "information sharing",
+    "terms": [
+     "Groupon",
+     "privacy policy",
+     "purchase information",
+     "share with others"
+    ],
+    "as_of": null,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+   },
+   "seconds": 2.42
   },
   {
    "kind": "real:privacy_qa",
    "question": "Consider \"Viber Messenger\"'s privacy policy; can anyone view my account?",
-   "refused": true,
-   "reason": "no contract or party in the library matches \"Viber Messenger's privacy policy\".",
-   "verdict": "partial",
+   "refused": false,
+   "reason": null,
+   "verdict": "routed",
    "plan": {
     "contract": "Viber Messenger's privacy policy",
     "topic": "account visibility",
@@ -2612,7 +2600,7 @@
     "as_of": null,
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
    },
-   "seconds": 7.69
+   "seconds": 4.43
   }
  ]
 }

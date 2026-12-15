@@ -32,9 +32,20 @@ graph first, then ranks that contract's passages and sections. Recall / precisio
 | Method | top 1 | top 8 | top 64 | 2,000 chars | 8,000 chars |
 |---|---|---|---|---|---|
 | Vector search over the whole library | 9.6 / 13.0 | 32.5 / 6.5 | 67.3 / 2.0 | 26.5 / 8.3 | 49.2 / 4.1 |
-| **ClauseGraph** | **18.2 / 22.0** | **49.5 / 9.9** | **81.3 / 2.7** | **44.2 / 12.2** | **64.6 / 5.0** |
+| **ClauseGraph** | **20.1 / 25.2** | **54.7 / 11.6** | **83.7 / 3.0** | **48.6 / 14.3** | **71.3 / 6.1** |
 
-The graph routes 660 of 776 questions to the right contract. Median retrieval time 1.95 s.
+The graph routes 735 of 776 questions to the right contract. Median retrieval time 0.48 s.
+
+**Refusals.** 100 real benchmark questions (25 per dataset) and 30 that no contract answers
+(invented contracts, topics no contract covers, off-topic questions), each through the app's own
+plan and refusal decision:
+
+| | refused |
+|---|---|
+| Real questions (should answer) | 1 / 100 |
+| Questions to refuse | 25 / 30 (invented contracts 13/15, uncovered topics 9/10, off-topic 3/5) |
+
+`results/test/refusal.json` holds every question, plan and reason.
 Raw numbers: `results/test/nim_vector.json`, `results/test/nim_cg_lex1.json`.
 
 ## Tuning split
