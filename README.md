@@ -8,9 +8,36 @@ ClauseGraph is scored on LegalBench-RAG mini (776 questions over 72 real contrac
 agreements, commercial contracts and privacy policies), against the vector retrieval baselines
 from the LegalBench-RAG paper, using the paper's own scorer.
 
-**Status:** in progress. Test-split results, the vector baselines and the live app come next.
+**Live:** https://jadonamite--clausegraph-web.us-east.modal.run (scales to zero; the first question
+after a quiet spell waits about a minute while the database starts).
 
-## Results so far (tuning split)
+## The app
+
+One question searches the whole library of 72 contracts (plus amendments) and returns clause cards:
+the contract and section, the wording in force, its defined terms and the sections it refers to,
+and the graph path that found it. Amendments are versions of a clause, so a question can be asked
+**as of a date** and gets the wording in force then. A question no contract covers is refused
+plainly, by `check_answerable` over the library catalog, before any retrieval. Every answer is
+checked sentence by sentence against the cited clauses.
+
+Models are NVIDIA NIM: `nemotron-3-ultra` writes the plan and the answer, `nemotron-3.5-embed-8b`
+embeds the clauses and the question.
+
+## Results on the test split
+
+LegalBench-RAG mini, 776 questions over the 72 test contracts. Both methods use the same NIM
+embeddings over the paper's 500-character chunks; ClauseGraph routes to the contract through the
+graph first, then ranks that contract's passages and sections. Recall / precision, in percent.
+
+| Method | top 1 | top 8 | top 64 | 2,000 chars | 8,000 chars |
+|---|---|---|---|---|---|
+| Vector search over the whole library | 9.6 / 13.0 | 32.5 / 6.5 | 67.3 / 2.0 | 26.5 / 8.3 | 49.2 / 4.1 |
+| **ClauseGraph** | **18.2 / 22.0** | **49.5 / 9.9** | **81.3 / 2.7** | **44.2 / 12.2** | **64.6 / 5.0** |
+
+The graph routes 660 of 776 questions to the right contract. Median retrieval time 1.95 s.
+Raw numbers: `results/test/nim_vector.json`, `results/test/nim_cg_lex1.json`.
+
+## Tuning split
 
 180 held-out questions (60 each from ContractNLI, CUAD and MAUD), on contracts that do not appear
 in the test set. Recall and precision in percent, with every method given the same number of
